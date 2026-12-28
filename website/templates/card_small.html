@@ -1,0 +1,10 @@
+<article class="card-small">
+  <a class="card-small-media" href="{{href}}" tabindex="-1" aria-hidden="true">
+    {{#has_image}}<img src="{{image}}" alt="" loading="lazy" decoding="async" onerror="this.classList.add('img-failed')">{{/has_image}}
+  </a>
+  <div class="card-small-body">
+    <p class="card-meta"><span class="card-cat">{{category_label}}</span></p>
+    <h3 class="card-small-title"><a href="{{href}}">{{title}}</a></h3>
+    <p class="card-time">{{time_rel}}</p>
+  </div>
+</article>

@@ -1,0 +1,49 @@
+<footer class="site-footer">
+  <div class="container footer-in">
+    <div class="footer-brand">
+      <img class="brand-icon" src="/assets/icons/app-icon.png" alt="" width="40" height="40">
+      <div>
+        <p class="footer-name">Prime<em>Feed</em></p>
+        <p class="footer-tagline">{{tagline_hi}} · <span lang="en">{{tagline_en}}</span></p>
+      </div>
+    </div>
+    <div class="footer-grid">
+      <nav class="footer-col" aria-label="{{s.nav_label}}">
+        <h3>{{s.nav_label}}</h3>
+        <div class="footer-cat-list">
+          {{#nav_items}}<a href="{{href}}">{{label}}</a>
+          {{/nav_items}}
+        </div>
+      </nav>
+      {{#has_footer_states}}<nav class="footer-col" aria-label="{{s.states_title}}">
+        <h3>{{s.states_title}}</h3>
+        {{#footer_states}}<a href="{{href}}">{{name}}</a>
+        {{/footer_states}}<a class="footer-more" href="{{districts_href}}">{{s.browse_all_districts}} →</a>
+      </nav>
+      {{/has_footer_states}}
+      <nav class="footer-col" aria-label="{{s.info_label}}">
+        <h3>{{s.info_label}}</h3>
+        {{#legal_links}}<a href="{{href}}">{{label}}</a>
+        {{/legal_links}}<a href="{{my_href}}">{{s.my_title}}</a>
+        <a href="{{districts_href}}">{{s.districts_title}}</a>
+      </nav>
+      <div class="footer-col footer-follow">
+        <h3>{{s.footer_follow}}</h3>
+        <a class="app-btn" href="{{app_download_url}}">{{s.app_download}}</a>
+        <a href="{{live_href}}">{{s.live_read}}</a>
+        <a href="{{my_href}}">{{s.my_title}}</a>
+        <p class="footer-contact">{{s.contact}}: <a href="mailto:{{contact_email}}">{{contact_email}}</a></p>
+      </div>
+    </div>
+    <p class="footer-ethics">{{s.ethics_line}} <a href="/{{lang}}/editorial-policy/">{{s.ethics_link}}</a></p>
+    <p class="footer-copy">© PrimeFeed · {{s.by_desk}}</p>
+    <p class="footer-staging">{{footer_note}}</p>
+  </div>
+</footer>
+<nav class="bottom-nav" aria-label="{{s.nav_label}}">
+  <a href="{{home_href}}">{{s.home}}</a>
+  <a href="{{live_href}}"><span class="live-dot" aria-hidden="true"></span>LIVE</a>
+  <span class="bottom-nav-item">{{s.epaper}}</span>
+  <a href="{{app_download_url}}">{{s.bottom_app}}</a>
+</nav>
+<script src="/assets/js/site.js" defer></script>

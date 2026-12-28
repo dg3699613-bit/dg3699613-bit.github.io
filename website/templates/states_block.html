@@ -1,0 +1,12 @@
+{{#has_states}}<section class="section-block" aria-label="{{s.states_title}}">
+  <div class="section-head">
+    <h2>{{s.states_title}}</h2>
+    <span class="section-rule" aria-hidden="true"></span>
+  </div>
+  <div class="chip-row">
+    {{#states}}{{#has_id}}<a class="state-chip" href="{{href}}">{{name}} <em>{{count}}</em></a>{{/has_id}}{{^has_id}}<span class="state-chip">{{name}} <em>{{count}}</em></span>{{/has_id}}
+    {{/states}}
+  </div>
+  <p class="districts-link"><a href="{{districts_href}}">{{s.browse_all_districts}} →</a></p>
+</section>
+{{/has_states}}

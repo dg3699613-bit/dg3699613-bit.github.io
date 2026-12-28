@@ -1,0 +1,164 @@
+{
+ "app_download_url": "https://github.com/dg3699613-bit/primefeed/releases/download/v1.9.9/PrimeFeed.apk",
+ "base_path": "/",
+ "base_url": "https://dg3699613-bit.github.io",
+ "brand": {
+  "gold": "#f0b41c",
+  "ink": "#1a2332",
+  "navy": "#0d1b33",
+  "paper": "#f7f8fa",
+  "red": "#e63229"
+ },
+ "categories": [
+  {
+   "en": "India",
+   "hi": "भारत",
+   "id": "india"
+  },
+  {
+   "en": "Sports",
+   "hi": "खेल",
+   "id": "sports"
+  },
+  {
+   "en": "State & Local",
+   "hi": "राज्य और स्थानीय",
+   "id": "state"
+  },
+  {
+   "en": "Politics",
+   "hi": "राजनीति",
+   "id": "politics"
+  },
+  {
+   "en": "Entertainment",
+   "hi": "मनोरंजन",
+   "id": "entertainment"
+  },
+  {
+   "en": "Business",
+   "hi": "बिज़नेस",
+   "id": "business"
+  },
+  {
+   "en": "World",
+   "hi": "दुनिया",
+   "id": "world"
+  },
+  {
+   "en": "Viral & Trending",
+   "hi": "वायरल और ट्रेंडिंग",
+   "id": "viral"
+  },
+  {
+   "en": "Technology",
+   "hi": "टेक्नोलॉजी",
+   "id": "technology"
+  },
+  {
+   "en": "Education",
+   "hi": "शिक्षा",
+   "id": "education"
+  },
+  {
+   "en": "Health",
+   "hi": "स्वास्थ्य",
+   "id": "health"
+  },
+  {
+   "en": "Weather",
+   "hi": "मौसम",
+   "id": "weather"
+  },
+  {
+   "en": "Government Schemes",
+   "hi": "सरकारी योजनाएँ",
+   "id": "govtschemes"
+  },
+  {
+   "en": "Agriculture",
+   "hi": "कृषि",
+   "id": "agriculture"
+  },
+  {
+   "en": "Science",
+   "hi": "विज्ञान",
+   "id": "science"
+  },
+  {
+   "en": "Lifestyle",
+   "hi": "लाइफस्टाइल",
+   "id": "lifestyle"
+  },
+  {
+   "en": "Crime & Law",
+   "hi": "अपराध और कानून",
+   "id": "crime"
+  },
+  {
+   "en": "Dharm-Astrology",
+   "hi": "धर्म-ज्योतिष",
+   "id": "dharm"
+  },
+  {
+   "en": "Rozgar",
+   "hi": "रोज़गार",
+   "id": "rozgar"
+  }
+ ],
+ "category_aliases": [
+  {
+   "feed_strings": [
+    "Cricket & Sports",
+    "क्रिकेट और खेल"
+   ],
+   "id": "sports"
+  }
+ ],
+ "contact_email": "primefeedindia@gmail.com",
+ "default_language": "hi",
+ "home": {
+  "category_section_items": 5,
+  "latest_count": 12,
+  "side_stories": 4,
+  "ticker_max_items": 8,
+  "trending_max_age_hours": 48,
+  "trending_max_items": 8
+ },
+ "legal_pages": [
+  {
+   "en": "About",
+   "file": "legal/about.md",
+   "hi": "हमारे बारे में",
+   "slug": "about"
+  },
+  {
+   "en": "Privacy Policy",
+   "file": "legal/privacy.md",
+   "hi": "गोपनीयता नीति",
+   "slug": "privacy"
+  },
+  {
+   "en": "Terms",
+   "file": "legal/terms.md",
+   "hi": "नियम व शर्तें",
+   "slug": "terms"
+  },
+  {
+   "en": "Contact",
+   "file": "legal/contact.md",
+   "hi": "संपर्क",
+   "slug": "contact"
+  },
+  {
+   "en": "Editorial Policy",
+   "file": "legal/editorial-policy.md",
+   "hi": "संपादकीय नीति",
+   "slug": "editorial-policy"
+  }
+ ],
+ "site_name": "PrimeFeed",
+ "site_name_hi": "प्राइमफ़ीड",
+ "tagline_en": "Your World, in Your Hands.",
+ "tagline_hi": "आपकी दुनिया, आपके हाथ में।"
+}

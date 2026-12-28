@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{s.my_title}} — PrimeFeed</title>
+<meta name="description" content="{{s.my_title}} — PrimeFeed">
+<link rel="canonical" href="{{canonical_url}}">
+<link rel="alternate" hreflang="hi" href="{{alt_hi_url}}">
+<link rel="alternate" hreflang="en" href="{{alt_en_url}}">
+<link rel="alternate" hreflang="x-default" href="{{alt_hi_url}}">
+<link rel="stylesheet" href="/assets/css/site.css">
+{{{head_extra}}}
+</head>
+<body id="top">
+{{> header}}
+<main class="container">
+  <section class="section-block">
+    <div class="section-head"><h1 class="cat-title">{{s.my_title}}</h1><span class="section-rule" aria-hidden="true"></span></div>
+
+    <h2 class="my-h">{{s.my_saved}}</h2>
+    <div id="my-saved" class="my-list"></div>
+    <p id="my-saved-empty" class="cat-count">{{s.my_empty_saved}}</p>
+
+    <h2 class="my-h">{{s.my_history}}</h2>
+    <div id="my-history" class="my-list"></div>
+    <p id="my-history-empty" class="cat-count">{{s.my_empty_history}}</p>
+
+    <h2 class="my-h">{{s.my_prefs}}</h2>
+    <div class="pref-box">
+      <p>{{s.pref_language}}: <a href="{{switch_href}}" data-set-lang="{{other_lang}}">{{s.other_lang_name}}</a></p>
+      <div class="font-controls" role="group" aria-label="{{s.font_size}}">
+        <span>{{s.pref_font}}:</span>
+        <button type="button" data-font="small">{{s.font_small}}</button>
+        <button type="button" data-font="normal">{{s.font_normal}}</button>
+        <button type="button" data-font="large">{{s.font_large}}</button>
+      </div>
+      <label class="district-pref">{{s.pref_district}}:
+        <input id="district-input" list="district-list" placeholder="{{s.district_none}}" autocomplete="off">
+        <datalist id="district-list">{{#district_options}}<option value="{{name}}">{{/district_options}}</datalist>
+      </label>
+      <p><button type="button" id="reset-prefs" class="page-btn">{{s.reset_prefs}}</button></p>
+    </div>
+  </section>
+</main>
+{{> footer}}
+</body>
+</html>

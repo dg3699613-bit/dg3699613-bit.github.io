@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrimeFeed — {{tagline}}</title>
+<meta name="description" content="{{s.meta_desc_home}}">
+<link rel="canonical" href="{{canonical_url}}">
+<link rel="alternate" hreflang="hi" href="{{alt_hi_url}}">
+<link rel="alternate" hreflang="en" href="{{alt_en_url}}">
+<link rel="alternate" hreflang="x-default" href="{{alt_hi_url}}">
+<link rel="stylesheet" href="/assets/css/site.css">
+{{{head_extra}}}
+</head>
+<body id="top">
+{{> header}}
+{{> ticker}}
+{{#has_trending}}<div class="trend-strip">
+  <div class="container trend-in">
+    <span class="trend-label">{{s.trending}}</span>
+    <div class="trend-links">
+      {{#trending}}<a class="trend-link" href="{{href}}">{{title}}</a>
+      {{/trending}}
+    </div>
+  </div>
+</div>
+{{/has_trending}}
+<main class="container">
+
+  <section class="hero-wrap" aria-label="{{s.hero_chip}}">
+    {{#hero}}
+    <article class="hero-card">
+      <div class="hero-media">
+        {{#has_image}}<img src="{{image}}" alt="{{title}}" fetchpriority="high" onerror="this.classList.add('img-failed')">{{/has_image}}
+        <span class="chip chip-hero"><span class="ticker-dot" aria-hidden="true"></span>{{s.hero_chip}}</span>
+      </div>
+      <div class="hero-body">
+        <p class="card-meta"><span class="card-cat">{{category_label}}</span>{{#sub}}<span class="card-sub">{{sub}}</span>{{/sub}}{{#district}}<span class="card-sub">{{district}}</span>{{/district}}</p>
+        <h1 class="hero-title"><a href="{{href}}">{{title}}</a></h1>
+        <p class="hero-summary">{{summary}}</p>
+        <p class="card-time">{{time_rel}} · PrimeFeed Desk</p>
+      </div>
+    </article>
+    {{/hero}}
+    <div class="latest-panel">
+      <h2 class="rail-title">{{s.latest}}</h2>
+      <ul class="latest-list">
+        {{#latest}}<li class="latest-item">
+          <a href="{{href}}">{{title}}</a>
+          <span class="latest-meta">{{category_label}} · {{time_rel}}</span>
+        </li>
+        {{/latest}}
+      </ul>
+    </div>
+    <aside class="promo-rail" aria-label="{{s.footer_follow}}">
+      <a class="promo-card promo-live" href="{{live_href}}">
+        <span class="promo-title"><span class="live-dot" aria-hidden="true"></span>{{s.live_read}}</span>
+        <span class="promo-text">{{s.promo_live_text}}</span>
+      </a>
+      <a class="promo-card promo-app" href="{{app_download_url}}">
+        <span class="promo-title">{{s.app_band_title}}</span>
+        <span class="promo-text">{{s.promo_app_text}}</span>
+      </a>
+      <div class="promo-card promo-epaper">
+        <span class="promo-title">{{s.epaper}}</span>
+        <span class="promo-text">{{s.promo_epaper_text}}</span>
+      </div>
+    </aside>
+  </section>
+
+  {{#sections}}{{^is_states_block}}<section class="section-block" id="cat-{{id}}" aria-label="{{label}}">
+    <div class="section-head">
+      <h2><a href="{{href}}">{{label}}</a></h2>
+      <span class="section-rule" aria-hidden="true"></span>
+    </div>
+    {{#lead}}<div class="section-lead">{{> card_lead}}</div>
+    {{/lead}}
+    <div class="card-grid">
+      {{#items}}{{> card}}
+      {{/items}}
+    </div>
+    <p class="section-more"><a href="{{href}}">{{s.more_in_category}} →</a></p>
+  </section>
+  {{/is_states_block}}{{#is_states_block}}{{> states_block}}{{/is_states_block}}
+  {{/sections}}
+
+</main>
+
+{{#has_audio_items}}<section class="audio-band" aria-label="{{s.listen_band_title}}">
+  <div class="container">
+    <div class="section-head section-head-light">
+      <h2>{{s.listen_band_title}}</h2>
+      <span class="section-rule" aria-hidden="true"></span>
+    </div>
+    <p class="audio-note">{{s.listen_band_note}}</p>
+    <div class="audio-grid">
+      {{#audio_items}}<a class="audio-item" href="{{href}}">
+        <span class="audio-play" aria-hidden="true">▶</span>
+        <span class="audio-item-main">
+          <span class="audio-item-title">{{title}}</span>
+          <span class="audio-item-meta">{{category_label}} · {{time_rel}}</span>
+        </span>
+      </a>
+      {{/audio_items}}
+    </div>
+  </div>
+</section>
+{{/has_audio_items}}
+
+<section class="app-band" aria-label="{{s.app_band_title}}">
+  <div class="container app-band-in">
+    <div>
+      <h2>{{s.app_band_title}}</h2>
+      <p>{{s.app_band_text}}</p>
+    </div>
+    <a class="app-btn app-btn-lg" href="{{app_download_url}}">{{s.app_download}}</a>
+  </div>
+</section>
+
+{{> footer}}
+</body>
+</html>

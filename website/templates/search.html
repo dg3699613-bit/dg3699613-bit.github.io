@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{s.search_title}} — PrimeFeed</title>
+<meta name="description" content="{{s.search_title}} — PrimeFeed">
+<link rel="canonical" href="{{canonical_url}}">
+<link rel="alternate" hreflang="hi" href="{{alt_hi_url}}">
+<link rel="alternate" hreflang="en" href="{{alt_en_url}}">
+<link rel="alternate" hreflang="x-default" href="{{alt_hi_url}}">
+<link rel="stylesheet" href="/assets/css/site.css">
+{{{head_extra}}}
+</head>
+<body id="top">
+{{> header}}
+<main class="container">
+  <section class="section-block">
+    <div class="section-head"><h1 class="cat-title">{{s.search_title}}</h1><span class="section-rule" aria-hidden="true"></span></div>
+    <form id="search-form" class="search-form" role="search">
+      <label class="sr-only" for="q">{{s.search_label}}</label>
+      <input id="q" name="q" type="search" placeholder="{{s.search_placeholder}}" autocomplete="off">
+      <div class="search-filters">
+        <label>{{s.filter_category}} <select id="f-cat"><option value="">{{s.filter_all}}</option>{{#cat_options}}<option value="{{id}}">{{label}}</option>{{/cat_options}}</select></label>
+        <label>{{s.filter_state}} <select id="f-state"><option value="">{{s.filter_all}}</option>{{#state_options}}<option value="{{name}}">{{name}}</option>{{/state_options}}</select></label>
+        <label>{{s.filter_district}} <select id="f-district"><option value="">{{s.filter_all}}</option>{{#district_options}}<option value="{{name}}">{{name}}</option>{{/district_options}}</select></label>
+        <label>{{s.filter_from}} <input id="f-from" type="date"></label>
+        <label>{{s.filter_to}} <input id="f-to" type="date"></label>
+      </div>
+      <button type="submit" class="app-btn">{{s.search_go}}</button>
+    </form>
+    <div id="recent-box" class="recent-box" hidden>
+      <h2>{{s.recent_searches}}</h2>
+      <div id="recent-list" class="chip-row"></div>
+    </div>
+    <p id="search-status" class="cat-count" role="status" data-count-template="{{s.search_count}}" data-showing-template="{{s.search_showing}}"></p>
+    <div id="search-results" class="card-grid"></div>
+    <p><button id="search-more" class="page-btn" type="button" hidden>{{s.search_show_more}}</button></p>
+    <div id="search-empty" class="search-empty" hidden>
+      <p>{{s.no_results}}</p>
+      <div class="chip-row">{{#cat_options}}<a class="state-chip" href="/{{lang}}/category/{{id}}/">{{label}}</a>{{/cat_options}}</div>
+    </div>
+  </section>
+</main>
+{{> footer}}
+<script src="/assets/js/search.js" defer></script>
+</body>
+</html>

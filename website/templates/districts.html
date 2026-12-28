@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{s.districts_title}} — PrimeFeed</title>
+<meta name="description" content="{{s.districts_title}} — PrimeFeed">
+<link rel="canonical" href="{{canonical_url}}">
+<link rel="alternate" hreflang="hi" href="{{alt_hi_url}}">
+<link rel="alternate" hreflang="en" href="{{alt_en_url}}">
+<link rel="alternate" hreflang="x-default" href="{{alt_hi_url}}">
+<link rel="stylesheet" href="/assets/css/site.css">
+{{{head_extra}}}
+</head>
+<body id="top">
+{{> header}}
+<main class="container">
+  <nav class="breadcrumb" aria-label="breadcrumb">
+    <a href="{{home_href}}">{{s.breadcrumb_home}}</a> <span aria-hidden="true">›</span>
+    <span class="breadcrumb-current">{{s.districts_title}}</span>
+  </nav>
+  <section class="section-block">
+    <div class="section-head"><h1 class="cat-title">{{s.districts_title}}</h1><span class="section-rule" aria-hidden="true"></span></div>
+    <div class="district-filter">
+      <label class="sr-only" for="district-filter-input">{{s.districts_search_placeholder}}</label>
+      <input id="district-filter-input" type="search" placeholder="{{s.districts_search_placeholder}}" autocomplete="off">
+    </div>
+    {{#states}}
+    <div class="district-group" data-group>
+      <div class="section-head"><h2><a href="{{state_href}}">{{state_name}}</a></h2><span class="section-rule" aria-hidden="true"></span></div>
+      <ul class="district-list">
+        {{#districts}}<li class="district-row" data-name="{{search_text}}">
+          <a class="district-name" href="{{href}}">{{name}}</a>
+          {{#covered}}<span class="district-status">{{status_text}}</span>{{/covered}}
+          {{^covered}}<span class="district-status district-empty">{{status_text}}</span>{{/covered}}
+        </li>
+        {{/districts}}
+      </ul>
+    </div>
+    {{/states}}
+  </section>
+</main>
+{{> footer}}
+<script>
+(function () {
+  var input = document.getElementById("district-filter-input");
+  if (!input) return;
+  input.addEventListener("input", function () {
+    var q = input.value.trim().toLowerCase();
+    document.querySelectorAll("[data-group]").forEach(function (group) {
+      var visible = 0;
+      group.querySelectorAll("[data-name]").forEach(function (row) {
+        var show = !q || row.getAttribute("data-name").indexOf(q) !== -1;
+        row.style.display = show ? "" : "none";
+        if (show) visible++;
+      });
+      group.style.display = visible ? "" : "none";
+    });
+  });
+})();
+</script>
+</body>
+</html>

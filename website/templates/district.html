@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{district_name}} — {{state_name}} — PrimeFeed</title>
+<meta name="description" content="{{district_name}}, {{state_name}} — PrimeFeed">
+<link rel="canonical" href="{{canonical_url}}">
+<link rel="alternate" hreflang="hi" href="{{alt_hi_url}}">
+<link rel="alternate" hreflang="en" href="{{alt_en_url}}">
+<link rel="alternate" hreflang="x-default" href="{{alt_hi_url}}">
+<link rel="stylesheet" href="/assets/css/site.css">
+{{{head_extra}}}
+</head>
+<body id="top">
+{{> header}}
+<main class="container">
+  <nav class="breadcrumb" aria-label="breadcrumb">
+    <a href="{{home_href}}">{{s.breadcrumb_home}}</a> <span aria-hidden="true">›</span>
+    <a href="{{state_href}}">{{state_name}}</a> <span aria-hidden="true">›</span>
+    <span class="breadcrumb-current">{{district_name}}</span>
+  </nav>
+  <section class="section-block">
+    <div class="section-head"><h1 class="cat-title">{{district_name}}</h1><span class="section-rule" aria-hidden="true"></span></div>
+    <p class="cat-count"><a href="{{state_href}}">{{state_name}}</a>{{#covered}} · {{count_text}}{{/covered}}</p>
+    {{#has_categories}}<div class="chip-row" aria-label="{{s.categories_in_district}}">
+      {{#categories}}<a class="state-chip" href="{{href}}">{{label}}</a>
+      {{/categories}}
+    </div>{{/has_categories}}
+    {{#covered}}
+    <div class="card-grid">{{#items}}{{> card}}{{/items}}</div>
+    {{/covered}}
+    {{^covered}}
+    <p class="empty-state">{{s.empty_district}}</p>
+    {{#has_state_items}}<div class="section-head"><h2>{{s.state_latest}}</h2><span class="section-rule" aria-hidden="true"></span></div>
+    <div class="card-grid">{{#state_items}}{{> card}}{{/state_items}}</div>{{/has_state_items}}
+    {{/covered}}
+  </section>
+  <section class="section-block" aria-label="{{s.related_districts}}">
+    <div class="section-head"><h2>{{s.related_districts}}</h2><span class="section-rule" aria-hidden="true"></span></div>
+    <div class="chip-row">
+      {{#related}}<a class="state-chip" href="{{href}}">{{name}}{{#covered}} <em>{{count}}</em>{{/covered}}</a>
+      {{/related}}
+    </div>
+  </section>
+</main>
+{{> footer}}
+</body>
+</html>

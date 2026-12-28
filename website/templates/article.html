@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} — PrimeFeed</title>
+<meta name="description" content="{{summary}}">
+<link rel="canonical" href="{{canonical_url}}">
+<link rel="alternate" hreflang="hi" href="{{alt_hi_url}}">
+<link rel="alternate" hreflang="en" href="{{alt_en_url}}">
+<link rel="alternate" hreflang="x-default" href="{{alt_hi_url}}">
+<link rel="stylesheet" href="/assets/css/site.css">
+{{{head_extra}}}
+</head>
+<body id="top" data-article-id="{{id}}" data-article-title="{{title}}" data-article-url="{{canonical_path}}">
+{{> header}}
+<main class="container">
+  <nav class="breadcrumb" aria-label="breadcrumb">
+    <a href="{{home_href}}">{{s.breadcrumb_home}}</a> <span aria-hidden="true">›</span>
+    <a href="{{category_href}}">{{category_label}}</a> <span aria-hidden="true">›</span>
+    <span class="breadcrumb-current">{{title}}</span>
+  </nav>
+  <article class="article-page">
+    <h1 class="article-title">{{title}}</h1>
+    <p class="article-lede">{{summary}}</p>
+    <p class="article-meta">
+      <span>PrimeFeed Desk</span> ·
+      <span>{{s.published}}: <time datetime="{{published_iso}}">{{published_human}}</time></span> ·
+      <span>{{reading_time}}</span>
+    </p>
+    <div class="article-tags">
+      <a class="tag-chip tag-cat" href="{{category_href}}">{{category_label}}</a>
+      {{#sub}}<span class="tag-chip">{{sub}}</span>{{/sub}}
+      {{#has_state}}{{#state_linked}}<a class="tag-chip" href="{{state_href}}">{{state}}</a>{{/state_linked}}{{^state_linked}}<span class="tag-chip">{{state}}</span>{{/state_linked}}{{/has_state}}
+      {{#has_district}}{{#district_linked}}<a class="tag-chip" href="{{district_href}}">{{district}}</a>{{/district_linked}}{{^district_linked}}<span class="tag-chip">{{district}}</span>{{/district_linked}}{{/has_district}}
+    </div>
+    {{#has_image}}<figure class="article-hero"><img src="{{image}}" alt="{{title}}" onerror="this.classList.add('img-failed')"></figure>{{/has_image}}
+    {{#has_audio}}<div class="audio-box">
+      <span class="audio-label">🎧 {{s.listen}}</span>
+      <audio controls preload="none" src="{{audio_url}}"></audio>
+    </div>{{/has_audio}}
+    <div class="font-controls" role="group" aria-label="{{s.font_size}}">
+      <span>{{s.font_size}}:</span>
+      <button type="button" data-font="small">{{s.font_small}}</button>
+      <button type="button" data-font="normal">{{s.font_normal}}</button>
+      <button type="button" data-font="large">{{s.font_large}}</button>
+    </div>
+    <div class="article-body" id="article-body">
+      {{{body_html}}}
+    </div>
+    <div class="article-actions">
+      <button type="button" class="save-btn" data-save-id="{{id}}" data-save-title="{{title}}" data-save-url="{{canonical_path}}">{{s.save}}</button>
+      <button type="button" class="share-btn" data-share>{{s.share}}</button>
+      <button type="button" class="copy-btn" data-copy-link>{{s.copy_link}}</button>
+      <a class="report-link" href="{{report_href}}">{{s.report_error}}</a>
+    </div>
+  </article>
+
+  {{#has_related_cat}}
+  <section class="section-block" aria-label="{{s.related_category}}">
+    <div class="section-head"><h2>{{s.related_category}}</h2><span class="section-rule" aria-hidden="true"></span></div>
+    <div class="card-grid">{{#related_cat}}{{> card}}{{/related_cat}}</div>
+  </section>
+  {{/has_related_cat}}
+  {{#has_related_district}}
+  <section class="section-block" aria-label="{{s.related_district}}">
+    <div class="section-head"><h2>{{s.related_district}}</h2><span class="section-rule" aria-hidden="true"></span></div>
+    <div class="card-grid">{{#related_district}}{{> card}}{{/related_district}}</div>
+  </section>
+  {{/has_related_district}}
+</main>
+{{> footer}}
+</body>
+</html>

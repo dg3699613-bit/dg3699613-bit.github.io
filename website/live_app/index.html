@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrimeFeed LIVE — ताज़ा खबरें</title>
+<meta name="description" content="PrimeFeed LIVE — ऐप जैसी ताज़ा हिंदी और अंग्रेज़ी खबरें, अपने-आप अपडेट।">
+<link rel="icon" type="image/png" href="/assets/icons/app-icon.png">
+<style>
+:root{--navy:#0d1b33;--ink:#1a2332;--red:#e63229;--gold:#f0b41c;--paper:#f7f8fa;--mut:#43536b;--card:#fff;--line:#e3e8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans Devanagari","Hind",system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+a{color:inherit}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.hin{max-width:1400px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.hin img{width:38px;height:38px;border-radius:9px}
+.brand{font-weight:800;font-size:20px;letter-spacing:.2px}
+.brand small{display:block;font-weight:600;font-size:12.5px;color:#eef3fa}
+.live-dot{margin-left:auto;display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--red);animation:pl 1.2s infinite}
+@keyframes pl{50%{opacity:.25}}
+.langbtn{background:var(--gold);border:0;color:#231a00;font-weight:800;border-radius:999px;padding:7px 14px;cursor:pointer;font-size:13px}
+.appbtn{background:var(--red);color:#fff;font-weight:800;border-radius:999px;padding:7px 14px;font-size:13px;text-decoration:none;white-space:nowrap}
+#appBanner{display:flex;align-items:center;gap:12px;background:var(--navy);color:#fff;border:2px solid var(--gold);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+#appBanner .ab-tx{flex:1;min-width:0}
+#appBanner b{font-size:15.5px;display:block}
+#appBanner small{color:#c9d4e6;font-size:12.5px}
+#appBanner .dl{background:var(--gold);color:#231a00;font-weight:800;border-radius:999px;padding:10px 18px;text-decoration:none;font-size:14px;white-space:nowrap}
+#appBanner .x{background:none;border:0;color:#c9d4e6;font-size:18px;cursor:pointer;padding:4px}
+.wrap{max-width:1400px;margin:0 auto;padding:14px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.controls input[type=search]{flex:1 1 200px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fff}
+.controls select{padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px;flex:1 1 150px;min-width:0}
+.controls select:disabled{background:#eef1f6;color:var(--mut)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.updated{font-size:12px;color:var(--mut);margin:2px 0 12px}
+.hero{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(13,27,51,.08);margin-bottom:14px;cursor:pointer}
+.hero img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.hero .tx{padding:14px}
+.tag{display:inline-block;background:var(--red);color:#fff;font-size:11px;font-weight:800;border-radius:6px;padding:3px 8px;letter-spacing:.4px}
+.cat{font-size:12px;color:var(--red);font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.hero h1{font-size:23px;line-height:1.3;margin:7px 0}
+.hero p{color:var(--mut);font-size:14.5px;line-height:1.55}
+.meta{font-size:12px;color:var(--mut);margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(13,27,51,.07);cursor:pointer;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#dfe5ee}
+.card .tx{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h2{font-size:16.5px;line-height:1.35}
+.card p{color:var(--mut);font-size:13.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .meta{margin-top:auto}
+.more{display:block;margin:18px auto;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:12px 26px;font-size:15px;font-weight:700;cursor:pointer}
+.state{padding:34px 10px;text-align:center;color:var(--mut);font-size:15px}
+/* article view */
+#view{display:none}
+.back{background:none;border:0;color:var(--navy);font-weight:800;font-size:15px;cursor:pointer;padding:6px 0 12px}
+#view .heroimg{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;display:block;background:#dfe5ee}
+#view h1{font-size:25px;line-height:1.3;margin:10px 0 6px}
+#view .body{font-size:16.5px;line-height:1.75;margin-top:12px}
+#view .body p{margin-bottom:14px}
+#view .credit{color:var(--mut);font-size:13px}
+.rel-head{font-size:19px;font-weight:800;margin:26px 0 12px;padding-top:18px;border-top:2px solid var(--line)}
+.op-box{margin:26px 0 6px;padding:18px;border:2px solid var(--gold);border-radius:14px;background:#fffdf4}
+.op-box h2{font-size:19px;font-weight:800;margin-bottom:6px}
+.op-priv{font-size:15px;font-weight:700;color:var(--navy);background:#fdf3d7;border:1px solid var(--gold);border-radius:10px;padding:10px 12px;margin-bottom:12px;line-height:1.5}
+.op-box textarea,.op-box input[type=text]{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;margin-bottom:10px;background:#fff}
+.op-send{background:var(--red);color:#fff;border:0;border-radius:999px;padding:12px 28px;font-size:15px;font-weight:800;cursor:pointer}
+.op-thanks{font-size:15.5px;font-weight:700;color:var(--navy);line-height:1.6}
+#audioBar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1.5px solid var(--line);box-shadow:0 -4px 18px rgba(13,27,51,.16);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:none}
+#audioBar .ab-in{max-width:1400px;margin:0 auto}
+.ab-row{display:flex;align-items:center;gap:12px}
+.ab-play{width:50px;height:50px;flex:0 0 auto;border:none;border-radius:50%;background:var(--red);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 6px 16px rgba(230,50,41,.3)}
+.ab-label{font-size:15px;font-weight:800;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ab-stop{width:36px;height:36px;flex:0 0 auto;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--mut);font-size:13px;cursor:pointer}
+.ab-seekrow{display:flex;align-items:center;gap:10px;margin-top:6px}
+.ab-seekrow input[type=range]{flex:1;min-width:0;accent-color:var(--red);height:28px}
+.ab-time{font-size:12px;font-weight:700;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+body.has-audio{padding-bottom:118px}
+.postcard{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 14px;background:#fff}
+.postcard img{width:100%;display:block}
+.postcard .pc-tx{padding:10px 12px;font-size:14px}
+.postcard a{color:var(--red);font-weight:700;text-decoration:none}
+footer{background:var(--navy);color:#c9d4e6;text-align:center;padding:20px 12px;font-size:13px;margin-top:26px}
+footer a{color:var(--gold);text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <div class="hin">
+    <img src="/assets/icons/app-icon.png" alt="PrimeFeed">
+    <div class="brand">PrimeFeed<small id="tagline">आपकी दुनिया, आपके हाथ में।</small></div>
+    <div class="live-dot"><span class="dot"></span><span>LIVE</span></div>
+    <a class="appbtn" id="appBtn" href="https://github.com/dg3699613-bit/primefeed/releases/download/v2.0.5/PrimeFeed.apk">ऐप डाउनलोड करें</a>
+    <button class="langbtn" id="langBtn">English</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="home">
+    <div class="controls">
+      <input type="search" id="q" placeholder="खबर खोजें…">
+      <select id="stateSel"><option value="">सभी राज्य</option></select>
+      <select id="district" disabled><option value="">पहले राज्य चुनें</option></select>
+    </div>
+    <div id="appBanner"><div class="ab-tx"><b id="appBanT">PrimeFeed ऐप डाउनलोड करें</b><small id="appBanS">अपने ज़िले की खबर, ऑडियो के साथ — सीधे फोन पर</small></div><a class="dl app-dl" href="https://github.com/dg3699613-bit/primefeed/releases/download/v2.0.5/PrimeFeed.apk" id="appBanBtn">डाउनलोड</a><button class="x" id="appBanX" aria-label="close">✕</button></div>
+    <div class="chips" id="chips"></div>
+    <div class="updated" id="updated"></div>
+    <div id="hero"></div>
+    <div class="grid" id="grid"></div>
+    <div class="state" id="state">खबरें लोड हो रही हैं…</div>
+    <button class="more" id="moreBtn" style="display:none">और खबरें</button>
+  </section>
+
+  <section id="view">
+    <button class="back" id="backBtn">← वापस</button>
+    <div id="article"></div>
+  </section>
+</main>
+
+<div id="audioBar"><div class="ab-in">
+  <div class="ab-row"><button class="ab-play" id="abPlay" aria-label="play">▶</button><span class="ab-label" id="abLabel">खबर सुनें</span><button class="ab-stop" id="abStop" aria-label="stop">■</button></div>
+  <div class="ab-seekrow"><span class="ab-time" id="abTime">0:00 / 0:00</span><input type="range" id="abSeek" min="0" max="1000" step="1" value="0" aria-label="seek"></div>
+</div></div>
+
+<footer>
+  PrimeFeed — <span id="footTx">सत्यापित हिंदी और अंग्रेज़ी खबरें</span> ·
+  <a href="/hi/">Website</a> ·
+  <a href="https://github.com/dg3699613-bit/primefeed/releases/download/v2.0.5/PrimeFeed.apk" id="appLink">ऐप डाउनलोड करें</a>
+</footer>
+
+<script>
+"use strict";
+var LITE="https://raw.githubusercontent.com/dg3699613-bit/primefeed/main/articles_lite.json";
+var BODY="https://raw.githubusercontent.com/dg3699613-bit/primefeed/main/articles_body/";
+var FULL="https://raw.githubusercontent.com/dg3699613-bit/primefeed/main/articles.json";
+var PAGE=30;
+var GEO={"Andaman and Nicobar Islands":[["Nicobar",""],["North and Middle Andaman",""],["South Andaman",""]],"Andhra Pradesh":[["Alluri Sitharama Raju",""],["Anakapalli",""],["Anantapur",""],["Annamayya",""],["Bapatla",""],["Chittoor",""],["Dr B R Ambedkar Konaseema",""],["East Godavari",""],["Eluru",""],["Guntur",""],["Kadapa",""],["Kakinada",""],["Krishna",""],["Kurnool",""],["NTR",""],["Nandyal",""],["Nellore",""],["Palnadu",""],["Parvathipuram Manyam",""],["Prakasam",""],["Sri Sathya Sai",""],["Srikakulam",""],["Tirupati",""],["Visakhapatnam",""],["Vizianagaram",""],["West Godavari",""]],"Arunachal Pradesh":[["Anjaw",""],["Changlang",""],["Dibang Valley",""],["East Kameng",""],["East Siang",""],["Itanagar Capital Complex",""],["Kamle",""],["Kra Daadi",""],["Kurung Kumey",""],["Leparada",""],["Lohit",""],["Longding",""],["Lower Dibang Valley",""],["Lower Siang",""],["Lower Subansiri",""],["Namsai",""],["Pakke Kessang",""],["Papum Pare",""],["Shi Yomi",""],["Siang",""],["Tawang",""],["Tirap",""],["Upper Siang",""],["Upper Subansiri",""],["West Kameng",""],["West Siang",""]],"Assam":[["Baksa",""],["Barpeta",""],["Biswanath",""],["Bongaigaon",""],["Cachar",""],["Charaideo",""],["Chirang",""],["Darrang",""],["Dhemaji",""],["Dhubri",""],["Dibrugarh",""],["Dima Hasao",""],["Goalpara",""],["Golaghat",""],["Hailakandi",""],["Hojai",""],["Jorhat",""],["Kamrup",""],["Kamrup Metropolitan",""],["Karbi Anglong",""],["Karimganj",""],["Kokrajhar",""],["Lakhimpur",""],["Majuli",""],["Morigaon",""],["Nagaon",""],["Nalbari",""],["Sivasagar",""],["Sonitpur",""],["South Salmara",""],["Tinsukia",""],["Udalguri",""],["West Karbi Anglong",""]],"Bihar":[["Araria","अररिया"],["Arwal",""],["Aurangabad",""],["Banka",""],["Begusarai","बेगूसराय"],["Bhagalpur","भागलपुर"],["Bhojpur","भोजपुर"],["Buxar","बक्सर"],["Darbhanga","दरभंगा"],["East Champaran",""],["Gaya","गया"],["Gopalganj","गोपालगंज"],["Jamui",""],["Jehanabad",""],["Kaimur",""],["Katihar","कटिहार"],["Khagaria",""],["Kishanganj",""],["Lakhisarai",""],["Madhepura",""],["Madhubani","मधुबनी"],["Munger",""],["Muzaffarpur","मुज़फ़्फ़रपुर"],["Nalanda","नालंदा"],["Nawada",""],["Patna","पटना"],["Purnia","पूर्णिया"],["Rohtas","रोहतास"],["Saharsa",""],["Samastipur","समस्तीपुर"],["Saran","सारण"],["Sheikhpura",""],["Sheohar",""],["Sitamarhi",""],["Siwan","सीवान"],["Supaul",""],["Vaishali","हाजीपुर"],["West Champaran",""]],"Chandigarh":[["Chandigarh",""]],"Chhattisgarh":[["Balod",""],["Baloda Bazar",""],["Balrampur","बलरामपुर"],["Bastar","बस्तर"],["Bemetara",""],["Bijapur",""],["Bilaspur","बिलासपुर"],["Dantewada",""],["Dhamtari",""],["Durg","दुर्ग"],["Gariaband",""],["Janjgir-Champa",""],["Jashpur",""],["Kabirdham",""],["Kanker",""],["Kondagaon",""],["Korba","कोरबा"],["Korea",""],["Mahasamund",""],["Mungeli",""],["Narayanpur",""],["Raigarh","रायगढ़"],["Raipur","रायपुर"],["Rajnandgaon","राजनांदगांव"],["Sakti",""],["Sukma",""],["Surajpur",""],["Surguja",""]],"Dadra and Nagar Haveli and Daman and Diu":[["Dadra and Nagar Haveli","दादरा और नगर हवेली"],["Daman","दमन"],["Diu","दीव"]],"Delhi":[["Central Delhi",""],["East Delhi",""],["New Delhi","दिल्ली"],["North Delhi",""],["North East Delhi",""],["North West Delhi",""],["Shahdara",""],["South Delhi",""],["South East Delhi",""],["South West Delhi",""],["West Delhi",""]],"Goa":[["North Goa",""],["South Goa",""]],"Gujarat":[["Ahmedabad",""],["Amreli",""],["Anand",""],["Aravalli",""],["Banaskantha",""],["Bharuch",""],["Bhavnagar",""],["Botad",""],["Chhota Udaipur",""],["Dahod",""],["Dang",""],["Devbhoomi Dwarka",""],["Gandhinagar",""],["Gir Somnath",""],["Jamnagar",""],["Junagadh",""],["Kheda",""],["Kutch",""],["Mahisagar",""],["Mehsana",""],["Morbi",""],["Narmada",""],["Navsari",""],["Panchmahal",""],["Patan",""],["Porbandar",""],["Rajkot",""],["Sabarkantha",""],["Surat",""],["Surendranagar",""],["Tapi",""],["Vadodara",""],["Valsad",""]],"Haryana":[["Ambala","अंबाला"],["Bhiwani","भिवानी"],["Charkhi Dadri","चरखी दादरी"],["Faridabad","फरीदाबाद"],["Fatehabad","फतेहाबाद"],["Gurugram","गुरुग्राम"],["Hisar","हिसार"],["Jhajjar","झज्जर"],["Jind","जींद"],["Kaithal","कैथल"],["Karnal","करनाल"],["Kurukshetra","कुरुक्षेत्र"],["Mahendragarh","महेंद्रगढ़"],["Nuh","नूंह"],["Palwal","पलवल"],["Panchkula","पंचकूला"],["Panipat","पानीपत"],["Rewari","रेवाड़ी"],["Rohtak","रोहतक"],["Sirsa","सिरसा"],["Sonipat","सोनीपत"],["Yamunanagar","यमुनानगर"]],"Himachal Pradesh":[["Bilaspur","बिलासपुर"],["Chamba",""],["Hamirpur",""],["Kangra","कांगड़ा"],["Kinnaur",""],["Kullu",""],["Lahaul and Spiti",""],["Mandi","मंडी"],["Shimla","शिमला"],["Sirmaur",""],["Solan","सोलन"],["Una","ऊना"]],"Jammu and Kashmir":[["Anantnag",""],["Bandipora",""],["Baramulla",""],["Budgam",""],["Doda",""],["Ganderbal",""],["Jammu",""],["Kathua",""],["Kishtwar",""],["Kulgam",""],["Kupwara",""],["Poonch",""],["Pulwama",""],["Rajouri",""],["Ramban",""],["Reasi",""],["Samba",""],["Shopian",""],["Srinagar",""],["Udhampur",""]],"Jharkhand":[["Bokaro","बोकारो"],["Chatra",""],["Deoghar","देवघर"],["Dhanbad","धनबाद"],["Dumka",""],["East Singhbhum","जमशेदपुर"],["Garhwa",""],["Giridih","गिरिडीह"],["Godda",""],["Gumla",""],["Hazaribagh","हज़ारीबाग़"],["Jamtara",""],["Khunti",""],["Koderma",""],["Latehar",""],["Lohardaga",""],["Pakur",""],["Palamu",""],["Paschim Singhbhum",""],["Ramgarh",""],["Ranchi","रांची"],["Sahebganj",""],["Saraikela Kharsawan",""],["Simdega",""],["West Singhbhum",""]],"Karnataka":[["Bagalkot",""],["Ballari",""],["Belagavi",""],["Bengaluru Rural",""],["Bengaluru Urban",""],["Bidar",""],["Chamarajanagar",""],["Chikkaballapur",""],["Chikkamagaluru",""],["Chitradurga",""],["Dakshina Kannada",""],["Davangere",""],["Dharwad",""],["Gadag",""],["Hassan",""],["Haveri",""],["Kalaburagi",""],["Kodagu",""],["Kolar",""],["Koppal",""],["Mandya",""],["Mysuru",""],["Raichur",""],["Ramanagara",""],["Shivamogga",""],["Tumakuru",""],["Udupi",""],["Uttara Kannada",""],["Vijayanagara",""],["Vijayapura",""],["Yadgir",""]],"Kerala":[["Alappuzha",""],["Ernakulam",""],["Idukki",""],["Kannur",""],["Kasaragod",""],["Kollam",""],["Kottayam",""],["Kozhikode",""],["Malappuram",""],["Palakkad",""],["Pathanamthitta",""],["Thiruvananthapuram",""],["Thrissur",""],["Wayanad",""]],"Ladakh":[["Kargil",""],["Leh",""]],"Lakshadweep":[["Lakshadweep","लक्षद्वीप"]],"Madhya Pradesh":[["Agar Malwa",""],["Alirajpur",""],["Anuppur",""],["Ashoknagar",""],["Balaghat",""],["Barwani",""],["Betul",""],["Bhind",""],["Bhopal","भोपाल"],["Burhanpur","बुरहानपुर"],["Chhatarpur",""],["Chhindwara","छिंदवाड़ा"],["Damoh",""],["Datia",""],["Dewas","देवास"],["Dhar","धार"],["Dindori",""],["Guna",""],["Gwalior","ग्वालियर"],["Harda",""],["Hoshangabad",""],["Indore","इंदौर"],["Jabalpur","जबलपुर"],["Jhabua",""],["Katni",""],["Khandwa","खंडवा"],["Khargone",""],["Mandla",""],["Mandsaur","मंदसौर"],["Morena",""],["Narsinghpur",""],["Neemuch","नीमच"],["Panna",""],["Raisen",""],["Rajgarh",""],["Ratlam","रतलाम"],["Rewa","रीवा"],["Sagar","सागर"],["Satna","सतना"],["Sehore",""],["Seoni",""],["Shahdol",""],["Shajapur",""],["Sheopur",""],["Shivpuri",""],["Sidhi",""],["Singrauli",""],["Tikamgarh",""],["Ujjain","उज्जैन"],["Umaria",""],["Vidisha","विदिशा"]],"Maharashtra":[["Ahmednagar",""],["Akola",""],["Amravati",""],["Aurangabad",""],["Beed",""],["Bhandara",""],["Buldhana",""],["Chandrapur",""],["Dhule",""],["Gadchiroli",""],["Gondia",""],["Hingoli",""],["Jalgaon",""],["Jalna",""],["Kolhapur",""],["Latur",""],["Mumbai City",""],["Mumbai Suburban",""],["Nagpur",""],["Nanded",""],["Nandurbar",""],["Nashik",""],["Osmanabad",""],["Palghar",""],["Parbhani",""],["Pune",""],["Raigad",""],["Ratnagiri",""],["Sangli",""],["Satara",""],["Sindhudurg",""],["Solapur",""],["Thane",""],["Wardha",""],["Washim",""],["Yavatmal",""]],"Manipur":[["Bishnupur",""],["Chandel",""],["Churachandpur",""],["Imphal East",""],["Imphal West",""],["Jiribam",""],["Kakching",""],["Kamjong",""],["Kangpokpi",""],["Noney",""],["Pherzawl",""],["Senapati",""],["Tamenglong",""],["Tengnoupal",""],["Thoubal",""],["Ukhrul",""]],"Meghalaya":[["East Garo Hills",""],["East Jaintia Hills",""],["East Khasi Hills",""],["North Garo Hills",""],["Ri Bhoi",""],["South Garo Hills",""],["South West Garo Hills",""],["South West Khasi Hills",""],["West Garo Hills",""],["West Jaintia Hills",""],["West Khasi Hills",""]],"Mizoram":[["Aizawl",""],["Champhai",""],["Hnahthial",""],["Khawzawl",""],["Kolasib",""],["Lawngtlai",""],["Lunglei",""],["Mamit",""],["Saiha",""],["Saitual",""],["Serchhip",""]],"Nagaland":[["Chumoukedima",""],["Dimapur",""],["Kiphire",""],["Kohima",""],["Longleng",""],["Mokokchung",""],["Mon",""],["Niuland",""],["Noklak",""],["Peren",""],["Phek",""],["Shamator",""],["Tseminyu",""],["Tuensang",""],["Wokha",""],["Zunheboto",""]],"Odisha":[["Angul",""],["Balangir",""],["Balasore",""],["Bargarh",""],["Bhadrak",""],["Boudh",""],["Cuttack",""],["Deogarh",""],["Dhenkanal",""],["Gajapati",""],["Ganjam",""],["Jagatsinghpur",""],["Jajpur",""],["Jharsuguda",""],["Kalahandi",""],["Kandhamal",""],["Kendrapara",""],["Keonjhar",""],["Khordha",""],["Koraput",""],["Malkangiri",""],["Mayurbhanj",""],["Nabarangpur",""],["Nayagarh",""],["Nuapada",""],["Puri",""],["Rayagada",""],["Sambalpur",""],["Subarnapur",""],["Sundargarh",""]],"Puducherry":[["Karaikal",""],["Mahe",""],["Puducherry",""],["Yanam",""]],"Punjab":[["Amritsar",""],["Barnala",""],["Bathinda",""],["Faridkot",""],["Fatehgarh Sahib",""],["Fazilka",""],["Firozpur",""],["Gurdaspur",""],["Hoshiarpur",""],["Jalandhar",""],["Kapurthala",""],["Ludhiana",""],["Malerkotla",""],["Mansa",""],["Moga",""],["Pathankot",""],["Patiala",""],["Rupnagar",""],["SAS Nagar",""],["Sangrur",""],["Shaheed Bhagat Singh Nagar",""],["Sri Muktsar Sahib",""],["Tarn Taran",""]],"Rajasthan":[["Ajmer","अजमेर"],["Alwar","अलवर"],["Anupgarh",""],["Banswara",""],["Baran",""],["Barmer",""],["Bharatpur","भरतपुर"],["Bhilwara","भीलवाड़ा"],["Bikaner","बीकानेर"],["Bundi",""],["Chittorgarh",""],["Churu",""],["Dausa",""],["Dholpur",""],["Dungarpur",""],["Hanumangarh","हनुमानगढ़"],["Jaipur","जयपुर"],["Jaisalmer",""],["Jalore",""],["Jhalawar",""],["Jhunjhunu","झुंझुनूं"],["Jodhpur","जोधपुर"],["Karauli",""],["Kota","कोटा"],["Nagaur","नागौर"],["Pali","पाली"],["Phalodi",""],["Pratapgarh",""],["Rajsamand",""],["Sawai Madhopur",""],["Sikar","सीकर"],["Sirohi",""],["Sri Ganganagar","श्रीगंगानगर"],["Tonk",""],["Udaipur","उदयपुर"]],"Sikkim":[["Gangtok",""],["Gyalshing",""],["Mangan",""],["Namchi",""],["Pakyong",""],["Soreng",""]],"Tamil Nadu":[["Ariyalur",""],["Chengalpattu",""],["Chennai",""],["Coimbatore",""],["Cuddalore",""],["Dharmapuri",""],["Dindigul",""],["Erode",""],["Kallakurichi",""],["Kanchipuram",""],["Kanyakumari",""],["Karur",""],["Krishnagiri",""],["Madurai",""],["Mayiladuthurai",""],["Nagapattinam",""],["Namakkal",""],["Nilgiris",""],["Perambalur",""],["Pudukkottai",""],["Ramanathapuram",""],["Ranipet",""],["Salem",""],["Sivaganga",""],["Tenkasi",""],["Thanjavur",""],["Theni",""],["Thoothukudi",""],["Tiruchirappalli",""],["Tirunelveli",""],["Tirupathur",""],["Tiruppur",""],["Tiruvallur",""],["Tiruvannamalai",""],["Vellore",""],["Villupuram",""],["Virudhunagar",""]],"Telangana":[["Adilabad",""],["Bhadradri Kothagudem",""],["Hanamkonda",""],["Hyderabad",""],["Jagtial",""],["Jangaon",""],["Jayashankar Bhupalpally",""],["Jogulamba Gadwal",""],["Kamareddy",""],["Karimnagar",""],["Khammam",""],["Mahabubabad",""],["Mahbubnagar",""],["Mancherial",""],["Medak",""],["Medchal-Malkajgiri",""],["Mulugu",""],["Nagarkurnool",""],["Nalgonda",""],["Narayanpet",""],["Nirmal",""],["Nizamabad",""],["Peddapalli",""],["Rajanna Sircilla",""],["Rangareddy",""],["Sangareddy",""],["Siddipet",""],["Suryapet",""],["Vikarabad",""],["Wanaparthy",""],["Warangal",""],["Yadadri Bhuvanagiri",""]],"Tripura":[["Dhalai",""],["Gomati",""],["Khowai",""],["North Tripura",""],["Sepahijala",""],["South Tripura",""],["Unakoti",""],["West Tripura",""]],"Uttar Pradesh":[["Agra","आगरा"],["Aligarh","अलीगढ़"],["Ambedkar Nagar",""],["Amethi",""],["Amroha",""],["Auraiya",""],["Ayodhya","अयोध्या"],["Azamgarh","आजमगढ़"],["Baghpat",""],["Bahraich","बहराइच"],["Ballia","बलिया"],["Balrampur","बलरामपुर"],["Banda",""],["Barabanki","बाराबंकी"],["Bareilly","बरेली"],["Basti","बस्ती"],["Bhadohi",""],["Bijnor",""],["Budaun",""],["Bulandshahr",""],["Chandauli",""],["Chitrakoot",""],["Deoria","देवरिया"],["Etah",""],["Etawah",""],["Farrukhabad",""],["Fatehpur",""],["Firozabad",""],["Gautam Buddha Nagar",""],["Ghaziabad","गाज़ियाबाद"],["Ghazipur","ग़ाज़ीपुर"],["Gonda","गोंडा"],["Gorakhpur","गोरखपुर"],["Hamirpur",""],["Hapur",""],["Hardoi","हरदोई"],["Hathras",""],["Jalaun",""],["Jaunpur","जौनपुर"],["Jhansi","झांसी"],["Kannauj",""],["Kanpur Dehat",""],["Kanpur Nagar","कानपुर"],["Kasganj",""],["Kaushambi",""],["Kushinagar",""],["Lakhimpur Kheri",""],["Lalitpur",""],["Lucknow","लखनऊ"],["Maharajganj",""],["Mahoba",""],["Mainpuri",""],["Mathura","मथुरा"],["Mau","मऊ"],["Meerut","मेरठ"],["Mirzapur","मिर्ज़ापुर"],["Moradabad","मुरादाबाद"],["Muzaffarnagar",""],["Pilibhit",""],["Pratapgarh",""],["Prayagraj","प्रयागराज"],["Rae Bareli","रायबरेली"],["Rampur",""],["Saharanpur","सहारनपुर"],["Sambhal",""],["Sant Kabir Nagar",""],["Shahjahanpur",""],["Shamli",""],["Shravasti","श्रावस्ती"],["Siddharthnagar",""],["Sitapur","सीतापुर"],["Sonbhadra","सोनभद्र"],["Sultanpur","सुल्तानपुर"],["Unnao","उन्नाव"],["Varanasi","वाराणसी"]],"Uttarakhand":[["Almora","अल्मोड़ा"],["Bageshwar",""],["Chamoli",""],["Champawat",""],["Dehradun","देहरादून"],["Haridwar","हरिद्वार"],["Nainital","नैनीताल"],["Pauri Garhwal","पौड़ी"],["Pithoragarh",""],["Rudraprayag",""],["Tehri Garhwal",""],["Udham Singh Nagar","ऊधमसिंह नगर"],["Uttarkashi",""]],"West Bengal":[["Alipurduar",""],["Bankura",""],["Birbhum",""],["Cooch Behar",""],["Dakshin Dinajpur",""],["Darjeeling",""],["Hooghly",""],["Howrah",""],["Jalpaiguri",""],["Jhargram",""],["Kalimpong",""],["Kolkata",""],["Malda",""],["Murshidabad",""],["Nadia",""],["North 24 Parganas",""],["Paschim Bardhaman",""],["Paschim Medinipur",""],["Purba Bardhaman",""],["Purba Medinipur",""],["Purulia",""],["South 24 Parganas",""],["Uttar Dinajpur",""]]};
+var STATE_HI={"Andaman and Nicobar Islands":"अंडमान और निकोबार द्वीप","Andhra Pradesh":"आंध्र प्रदेश","Arunachal Pradesh":"अरुणाचल प्रदेश","Assam":"असम","Bihar":"बिहार","Chandigarh":"चंडीगढ़","Chhattisgarh":"छत्तीसगढ़","Dadra and Nagar Haveli and Daman and Diu":"दादरा और नगर हवेली और दमन और दीव","Delhi":"दिल्ली","Goa":"गोवा","Gujarat":"गुजरात","Haryana":"हरियाणा","Himachal Pradesh":"हिमाचल प्रदेश","Jammu and Kashmir":"जम्मू और कश्मीर","Jharkhand":"झारखंड","Karnataka":"कर्नाटक","Kerala":"केरल","Ladakh":"लद्दाख","Lakshadweep":"लक्षद्वीप","Madhya Pradesh":"मध्य प्रदेश","Maharashtra":"महाराष्ट्र","Manipur":"मणिपुर","Meghalaya":"मेघालय","Mizoram":"मिज़ोरम","Nagaland":"नागालैंड","Odisha":"ओडिशा","Puducherry":"पुडुचेरी","Punjab":"पंजाब","Rajasthan":"राजस्थान","Sikkim":"सिक्किम","Tamil Nadu":"तमिल नाडु","Telangana":"तेलंगाना","Tripura":"त्रिपुरा","Uttar Pradesh":"उत्तर प्रदेश","Uttarakhand":"उत्तराखंड","West Bengal":"पश्चिम बंगाल"};
+var CATCOLOR={"India":"#e8590c","Sports":"#1971c2","Cricket & Sports":"#1971c2","State & Local":"#2f9e44","State":"#2f9e44","Politics":"#862e9c","Entertainment":"#c2185b","Business":"#0b7285","World":"#1971c2","Viral & Trending":"#e64980","Viral":"#e64980","Technology":"#364fc7","Education":"#e67700","Health":"#2b8a3e","Weather":"#1098ad","Government Schemes":"#087f5b","Agriculture":"#66a80f","Science":"#5f3dc4","Lifestyle":"#a61e4d","Crime & Law":"#414c5c","Dharm-Astrology":"#b45309","Rozgar":"#33567f","Others":"#5c636e"};
+function lsGet(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}
+function lsSet(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
+var S={lang:"hi",cat:"",state:lsGet("pf_live_state"),district:lsGet("pf_live_district"),q:"",shown:PAGE,arts:[],updatedAt:null,openId:null};
+if(!GEO[S.state]){S.state="";S.district=""}else if(S.district&&!GEO[S.state].some(function(d){return d[0]===S.district}))S.district="";
+var T={
+ hi:{search:"खबर खोजें…",allDist:"सभी ज़िले",allState:"सभी राज्य",pickState:"पहले राज्य चुनें",allCat:"सभी",loading:"खबरें लोड हो रही हैं…",none:"कोई खबर नहीं मिली।",err:"खबरें लोड नहीं हो पाईं — थोड़ी देर में फिर कोशिश करें।",more:"और खबरें",back:"← वापस",listen:"🔊 खबर सुनें",top:"सबसे बड़ी खबर",updated:"आखिरी अपडेट: ",tag:"आपकी दुनिया, आपके हाथ में।",foot:"सत्यापित हिंदी और अंग्रेज़ी खबरें",app:"ऐप डाउनलोड करें",openOrig:"असली पोस्ट देखें →",related:"संबंधित खबरें",opHead:"अपनी राय दें",opPriv:"🔒 आपकी राय गोपनीय रहेगी।",opPh:"इस खबर पर अपनी राय लिखें…",opName:"आपका नाम (वैकल्पिक)",opContact:"मोबाइल / ईमेल (वैकल्पिक)",opSend:"राय भेजें",opThanks:"धन्यवाद! आपकी राय मिल गई।",opErr:"राय नहीं भेज पाई — थोड़ी देर में फिर कोशिश करें।",appBanT:"PrimeFeed ऐप डाउनलोड करें",appBanS:"अपने ज़िले की खबर, ऑडियो के साथ — सीधे फोन पर",dl:"डाउनलोड",min:"मिनट पहले",hr:"घंटे पहले",day:"दिन पहले",now:"अभी-अभी"},
+ en:{search:"Search news…",allDist:"All districts",allState:"All states",pickState:"Select state first",allCat:"All",loading:"Loading news…",none:"No news found.",err:"Could not load news — please try again shortly.",more:"More news",back:"← Back",listen:"🔊 Listen to this story",top:"TOP STORY",updated:"Last updated: ",tag:"Your World, in Your Hands.",foot:"Verified Hindi & English news",app:"Download the app",openOrig:"View original post →",related:"Related News",opHead:"Share your opinion",opPriv:"🔒 Your opinion stays private.",opPh:"Write your opinion on this news…",opName:"Your name (optional)",opContact:"Mobile / email (optional)",opSend:"Send opinion",opThanks:"Thank you! Opinion received.",opErr:"Could not send — please try again shortly.",appBanT:"Download the PrimeFeed App",appBanS:"Your district news with audio, right on your phone",dl:"Download",min:"min ago",hr:"hr ago",day:"d ago",now:"just now"}
+};
+function t(){return T[S.lang]}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function ago(iso){var s=(Date.now()-new Date(iso).getTime())/1000;if(s<90)return t().now;if(s<3600)return Math.floor(s/60)+" "+t().min;if(s<86400)return Math.floor(s/3600)+" "+t().hr;return Math.floor(s/86400)+" "+t().day}
+function L(a){return a[S.lang]||a.hi||a.en}
+function filtered(){
+ return S.arts.filter(function(a){
+  if(S.cat&&a.category!==S.cat)return false;
+  if(S.state&&a.state!==S.state)return false;
+  if(S.district&&a.district!==S.district)return false;
+  if(S.q){var x=(L(a).title+" "+L(a).summary).toLowerCase();if(x.indexOf(S.q.toLowerCase())<0)return false}
+  return true;
+ });
+}
+function cardHTML(a,hero){
+ var tx=L(a);
+ var badge=a.featured?'<span class="tag">'+t().top+'</span> ':'';
+ var cc=CATCOLOR[a.category]||"#5c636e";
+ var cat='<span class="cat" style="color:'+cc+'">'+esc(a.category)+(a.sub?" · "+esc(a.sub):"")+'</span>';
+ var meta='<div class="meta">'+ago(a.publishedAt)+(a.district?" · 📍 "+esc(a.district)+", "+esc(a.state||""):"")+'</div>';
+ if(hero)return '<article class="hero" style="border:2px solid '+cc+'" data-id="'+esc(a.id)+'"><img src="'+esc(a.image)+'" alt="" loading="lazy"><div class="tx">'+badge+cat+'<h1>'+esc(tx.title)+'</h1><p>'+esc(tx.summary)+'</p>'+meta+'</div></article>';
+ return '<article class="card" style="border:2px solid '+cc+'" data-id="'+esc(a.id)+'"><img src="'+esc(a.image)+'" alt="" loading="lazy"><div class="tx">'+cat+'<h2>'+esc(tx.title)+'</h2><p>'+esc(tx.summary)+'</p>'+meta+'</div></article>';
+}
+function render(){
+ var list=filtered();
+ var heroEl=document.getElementById("hero"),grid=document.getElementById("grid"),st=document.getElementById("state");
+ heroEl.innerHTML="";grid.innerHTML="";
+ var feat=null,i;
+ if(!S.cat&&!S.state&&!S.district&&!S.q){for(i=0;i<list.length;i++){if(list[i].featured){feat=list[i];break}}}
+ var rest=list.filter(function(a){return a!==feat});
+ if(feat)heroEl.innerHTML=cardHTML(feat,true);
+ var show=rest.slice(0,S.shown);
+ grid.innerHTML=show.map(function(a){return cardHTML(a,false)}).join("");
+ st.textContent=list.length?"":t().none;
+ st.style.display=list.length?"none":"block";
+ var mb=document.getElementById("moreBtn");
+ mb.style.display=rest.length>S.shown?"block":"none";
+ mb.textContent=t().more;
+ if(S.updatedAt)document.getElementById("updated").textContent=t().updated+new Date(S.updatedAt).toLocaleString(S.lang==="hi"?"hi-IN":"en-IN",{timeZone:"Asia/Kolkata"});
+ var cards=document.querySelectorAll("[data-id]");
+ for(i=0;i<cards.length;i++)cards[i].addEventListener("click",function(){openArticle(this.getAttribute("data-id"))});
+}
+function buildFilters(){
+ var cats=[],dists=[],seen={},seenD={};
+ S.arts.forEach(function(a){
+  if(a.category&&!seen[a.category]){seen[a.category]=1;cats.push(a.category)}
+  if(a.district&&!seenD[a.district]){seenD[a.district]=1;dists.push(a.district)}
+ });
+ dists.sort();
+ var ch='<button class="chip'+(S.cat===""?" on":"")+'" data-cat="">'+t().allCat+'</button>';
+ cats.forEach(function(c){ch+='<button class="chip'+(S.cat===c?" on":"")+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>'});
+ document.getElementById("chips").innerHTML=ch;
+ var bs=document.querySelectorAll("[data-cat]");
+ for(var i=0;i<bs.length;i++)bs[i].addEventListener("click",function(){S.cat=this.getAttribute("data-cat");S.shown=PAGE;buildFilters();render()});
+ var stSel=document.getElementById("stateSel");
+ var states=Object.keys(GEO).sort();
+ stSel.innerHTML='<option value="">'+t().allState+'</option>'+states.map(function(x){return '<option value="'+esc(x)+'"'+(x===S.state?" selected":"")+'>'+esc(S.lang==="hi"?(STATE_HI[x]||x):x)+'</option>'}).join("");
+ var sel=document.getElementById("district");
+ if(!S.state){sel.disabled=true;sel.innerHTML='<option value="">'+t().pickState+'</option>'}
+ else{sel.disabled=false;sel.innerHTML='<option value="">'+t().allDist+'</option>'+GEO[S.state].map(function(d){var lbl=(S.lang==="hi"&&d[1])?d[1]:d[0];return '<option value="'+esc(d[0])+'"'+(d[0]===S.district?" selected":"")+'>'+esc(lbl)+'</option>'}).join("")}
+}
+function load(){
+ fetch(LITE,{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
+  S.arts=d.articles||[];S.updatedAt=d.updatedAt;buildFilters();render();
+  if(S.openId&&!S.openTried){S.openTried=1;tryOpenDeepLink()}
+ }).catch(function(){
+  var st=document.getElementById("state");st.textContent=t().err;st.style.display="block";
+ });
+}
+function paraHTML(p){
+ if(p.indexOf("[[post:")===0){
+  var inner=p.replace(/^\[\[post:/,"").replace(/\]\]$/,"");
+  var parts=inner.split("|");
+  var media=parts[1]||"",name=parts[2]||"",link=parts[4]||"";
+  var h='<div class="postcard">';
+  if(media)h+='<img src="'+esc(media)+'" alt="" loading="lazy">';
+  h+='<div class="pc-tx"><b>'+esc(name)+'</b>'+(link?' · <a href="'+esc(link)+'" target="_blank" rel="noopener">'+t().openOrig+'</a>':'')+'</div></div>';
+  return h;
+ }
+ if(p.indexOf("फ़ोटो साभार:")===0||p.indexOf("Photo:")===0)return '<p class="credit">'+esc(p)+'</p>';
+ return "<p>"+esc(p)+"</p>";
+}
+var AB={el:null,src:""};
+function abFmt(sec){if(!isFinite(sec)||sec<0)sec=0;var m=Math.floor(sec/60),x=Math.floor(sec%60);return m+":"+(x<10?"0":"")+x}
+function abPaint(){var b=document.getElementById("abPlay");if(b)b.textContent=(AB.el&&!AB.el.paused&&!AB.el.ended)?"❚❚":"▶";
+ var tm=document.getElementById("abTime"),sk=document.getElementById("abSeek");
+ if(AB.el&&isFinite(AB.el.duration)&&AB.el.duration>0){tm.textContent=abFmt(AB.el.currentTime)+" / "+abFmt(AB.el.duration);sk.value=Math.round(AB.el.currentTime/AB.el.duration*1000)}
+ else{tm.textContent="0:00 / 0:00";sk.value=0}}
+function setupAudio(a){
+ var src=(S.lang==="hi"?(a.audioHi||a.audioEn):(a.audioEn||a.audioHi))||"";
+ var bar=document.getElementById("audioBar");
+ document.getElementById("abLabel").textContent=t().listen.replace("🔊 ","");
+ if(!src){bar.style.display="none";document.body.classList.remove("has-audio");if(AB.el){AB.el.pause();AB.src=""}return}
+ bar.style.display="block";document.body.classList.add("has-audio");
+ if(!AB.el){AB.el=new Audio();AB.el.preload="metadata";
+  ["loadedmetadata","timeupdate","play","pause","ended","durationchange"].forEach(function(ev){AB.el.addEventListener(ev,abPaint)});}
+ if(AB.src!==src){AB.src=src;AB.el.src=src;AB.el.load()}
+ abPaint();
+}
+function hideAudio(){var bar=document.getElementById("audioBar");bar.style.display="none";document.body.classList.remove("has-audio");if(AB.el)AB.el.pause();abPaint()}
+function relatedHTML(a){
+ var seen={},out=[];
+ function take(list){list.forEach(function(x){if(out.length<6&&x.id!==a.id&&!seen[x.id]){seen[x.id]=1;out.push(x)}})}
+ if(a.district)take(S.arts.filter(function(x){return x.district===a.district&&x.state===a.state}));
+ if(a.state)take(S.arts.filter(function(x){return x.state===a.state}));
+ take(S.arts.filter(function(x){return x.category===a.category}));
+ take(S.arts);
+ if(!out.length)return "";
+ return '<h2 class="rel-head">'+t().related+'</h2><div class="grid">'+out.map(function(x){return cardHTML(x,false)}).join("")+'</div>';
+}
+function opinionHTML(a){
+ return '<div class="op-box" id="opBox"><h2>'+t().opHead+'</h2>'
+ +'<div class="op-priv">'+t().opPriv+'</div>'
+ +'<textarea id="opText" rows="3" maxlength="1000" placeholder="'+t().opPh+'"></textarea>'
+ +'<input type="text" id="opName" maxlength="60" placeholder="'+t().opName+'">'
+ +'<input type="text" id="opContact" maxlength="80" placeholder="'+t().opContact+'">'
+ +'<input type="text" id="opBot" tabindex="-1" autocomplete="off" style="display:none">'
+ +'<button class="op-send" id="opSend">'+t().opSend+'</button></div>';
+}
+function openArticle(id,keep){
+ S.openId=id;
+ try{history.replaceState(null,"","?open="+encodeURIComponent(id))}catch(e){}
+ var a=null;S.arts.forEach(function(x){if(x.id===id)a=x});
+ if(!a)return;
+ var tx=L(a);
+ document.getElementById("home").style.display="none";
+ document.getElementById("view").style.display="block";
+ window.scrollTo(0,0);
+ var box=document.getElementById("article");
+ setupAudio(a);
+ box.innerHTML='<span class="cat">'+esc(a.category)+(a.sub?" · "+esc(a.sub):"")+'</span><h1>'+esc(tx.title)+'</h1><div class="meta">'+ago(a.publishedAt)+(a.district?" · 📍 "+esc(a.district)+", "+esc(a.state||""):"")+'</div>'+(a.image?'<img class="heroimg" src="'+esc(a.image)+'" alt="">':"")+'<div class="body"><p>'+t().loading+'</p></div>'+opinionHTML(a)+relatedHTML(a);
+ var rc=box.querySelectorAll("[data-id]");
+ for(var i=0;i<rc.length;i++)rc[i].addEventListener("click",function(){openArticle(this.getAttribute("data-id"))});
+ var opBtn=document.getElementById("opSend"),opT0=Date.now();
+ if(opBtn)opBtn.addEventListener("click",function(){
+  var txt=document.getElementById("opText").value.trim();
+  if(!txt){document.getElementById("opText").focus();return}
+  var box2=document.getElementById("opBox");
+  function done(){box2.innerHTML='<div class="op-thanks">'+t().opThanks+'</div>'}
+  if(document.getElementById("opBot").value||Date.now()-opT0<3000){done();return}
+  opBtn.disabled=true;
+  var data={"form-name":"pf-opinion","bot-field":"",opinion:txt,
+   name:document.getElementById("opName").value.trim(),
+   contact:document.getElementById("opContact").value.trim(),
+   article:L(a).title,article_id:a.id,lang:S.lang,sent_at:new Date().toISOString()};
+  var body=Object.keys(data).map(function(k){return encodeURIComponent(k)+"="+encodeURIComponent(data[k])}).join("&");
+  fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body})
+   .then(function(r){if(!r.ok)throw 0;done()})
+   .catch(function(){opBtn.disabled=false;alert(t().opErr)});
+ });
+ fetch(BODY+encodeURIComponent(id)+".json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(b){
+  var body=(b[S.lang]&&b[S.lang].body)||(b.hi&&b.hi.body)||"";
+  var paras=body.split(/\n\s*\n/).filter(function(x){return x.trim()});
+  box.querySelector(".body").innerHTML=paras.map(paraHTML).join("");
+ }).catch(function(){box.querySelector(".body").innerHTML="<p>"+t().err+"</p>"});
+}
+document.getElementById("backBtn").addEventListener("click",function(){
+ S.openId=null;hideAudio();
+ try{history.replaceState(null,"",location.pathname)}catch(e){}
+ document.getElementById("view").style.display="none";
+ document.getElementById("home").style.display="block";
+});
+document.getElementById("moreBtn").addEventListener("click",function(){S.shown+=PAGE;render()});
+document.getElementById("q").addEventListener("input",function(){S.q=this.value;S.shown=PAGE;render()});
+document.getElementById("stateSel").addEventListener("change",function(){S.state=this.value;S.district="";lsSet("pf_live_state",S.state);lsSet("pf_live_district","");S.shown=PAGE;buildFilters();render()});
+document.getElementById("district").addEventListener("change",function(){S.district=this.value;lsSet("pf_live_district",S.district);S.shown=PAGE;render()});
+document.getElementById("abPlay").addEventListener("click",function(){if(!AB.el)return;if(AB.el.paused||AB.el.ended){var p=AB.el.play();if(p&&p.catch)p.catch(function(){})}else AB.el.pause();abPaint()});
+document.getElementById("abStop").addEventListener("click",function(){if(AB.el){AB.el.pause();AB.el.currentTime=0}abPaint()});
+document.getElementById("abSeek").addEventListener("input",function(){if(AB.el&&isFinite(AB.el.duration)&&AB.el.duration>0)AB.el.currentTime=(parseFloat(this.value)/1000)*AB.el.duration});
+document.getElementById("langBtn").addEventListener("click",function(){
+ S.lang=S.lang==="hi"?"en":"hi";
+ document.documentElement.lang=S.lang;
+ this.textContent=S.lang==="hi"?"English":"हिंदी";
+ document.getElementById("tagline").textContent=t().tag;
+ document.getElementById("q").placeholder=t().search;
+ document.getElementById("backBtn").textContent=t().back;
+ document.getElementById("footTx").textContent=t().foot;
+ document.getElementById("appLink").textContent=t().app;
+ document.getElementById("appBtn").textContent=t().app;
+ document.getElementById("appBanT").textContent=t().appBanT;
+ document.getElementById("appBanS").textContent=t().appBanS;
+ document.getElementById("appBanBtn").textContent=t().dl;
+ buildFilters();render();
+ if(S.openId)openArticle(S.openId,true);
+});
+(function(){
+ if(lsGet("pf_app_banner_off"))document.getElementById("appBanner").style.display="none";
+ document.getElementById("appBanX").addEventListener("click",function(){document.getElementById("appBanner").style.display="none";lsSet("pf_app_banner_off","1")});
+ fetch("https://raw.githubusercontent.com/dg3699613-bit/primefeed/main/version.json",{cache:"no-store"})
+  .then(function(r){return r.json()}).then(function(v){
+   if(v&&typeof v.apkUrl==="string"&&v.apkUrl.indexOf("https://github.com/dg3699613-bit/primefeed/releases/")===0){
+    document.getElementById("appBtn").href=v.apkUrl;
+    document.getElementById("appBanBtn").href=v.apkUrl;
+    document.getElementById("appLink").href=v.apkUrl;
+   }}).catch(function(){});
+})();
+function tryOpenDeepLink(){
+ var id=S.openId,i;
+ for(i=0;i<S.arts.length;i++)if(S.arts[i].id===id){openArticle(id,true);return}
+ fetch(FULL,{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
+  var all=d.articles||[];
+  for(var j=0;j<all.length;j++)if(all[j].id===id){S.arts.push(all[j]);openArticle(id,true);return}
+  S.openId=null;
+ }).catch(function(){S.openId=null});
+}
+(function(){try{var m=/[?&]open=([A-Za-z0-9-]+)/.exec(location.search);if(m)S.openId=m[1]}catch(e){}})();
+load();
+setInterval(load,5*60*1000);
+</script>
+<form name="pf-opinion" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+<input type="hidden" name="form-name" value="pf-opinion">
+<input name="bot-field"><input name="opinion"><input name="name"><input name="contact">
+<input name="article"><input name="article_id"><input name="lang"><input name="sent_at">
+</form>
+</body>
+</html>

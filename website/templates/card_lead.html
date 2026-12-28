@@ -1,0 +1,12 @@
+<article class="card card-lead">
+  <a class="card-media" href="{{href}}" tabindex="-1" aria-hidden="true">
+    {{#has_image}}<img src="{{image}}" alt="" loading="lazy" decoding="async" onerror="this.classList.add('img-failed')">{{/has_image}}
+  </a>
+  <div class="card-body">
+    <p class="card-meta"><span class="card-cat">{{category_label}}</span>{{#sub}}<span class="card-sub">{{sub}}</span>{{/sub}}</p>
+    <h3 class="card-title card-lead-title"><a href="{{href}}">{{title}}</a></h3>
+    <p class="card-summary">{{summary}}</p>
+    <p class="card-time">{{time_rel}}</p>
+    <button type="button" class="save-btn" data-save-id="{{id}}" data-save-title="{{title}}" data-save-url="{{href}}">{{save_label}}</button>
+  </div>
+</article>
