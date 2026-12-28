@@ -1,0 +1,43 @@
+name: PrimeFeed Website — GitHub Pages
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore icons
+        run: python3 website/restore_icons.py
+      - name: Fetch fresh feed
+        run: curl -fsSL --retry 3 -o website/feed_snapshot.json https://raw.githubusercontent.com/dg3699613-bit/primefeed/main/articles.json
+      - name: Build site
+        run: python3 website/build_site.py --snapshot website/feed_snapshot.json --out _site --cache /tmp/build_cache.json --log /tmp/build_log.txt
+      - name: Install live reader
+        run: python3 website/live_app/install_into_staging.py _site
+      - name: No Jekyll
+        run: touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
