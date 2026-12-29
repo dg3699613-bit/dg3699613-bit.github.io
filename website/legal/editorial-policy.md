@@ -1,7 +1,5 @@
 # संपादकीय नीति — PrimeFeed
 
-**DRAFT / मसौदा** — यह पेज मसौदा है। अंतिम रूप वेबसाइट लॉन्च (Phase 8) से पहले स्वीकृत होगा।
-
 हमारी डिजिटल डेस्क प्रत्येक खबर को प्रकाशित करने से पहले विश्वसनीय स्रोतों से सत्यापित करती है।
 
 Our digital desk verifies every news story against reliable sources before publication.

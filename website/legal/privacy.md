@@ -1,31 +1,101 @@
-# गोपनीयता नीति — PrimeFeed
+# PrimeFeed — Privacy Policy / गोपनीयता नीति
 
-**DRAFT / मसौदा** — यह पेज मसौदा है। अंतिम रूप वेबसाइट लॉन्च (Phase 8) से पहले स्वीकृत होगा। (ऐप की मौजूदा गोपनीयता जानकारी 29 अक्टूबर 2026 से प्रभावी है; यह मसौदा उसी तथ्य-आधार पर बना है।)
+Effective: 29 December 2026 · Grow Media (PrimeFeed Team) · primefeedindia@gmail.com
 
-## हम कौन-सी जानकारी संसाधित करते हैं
+## हम कौन हैं
 
-PrimeFeed पढ़ने के लिए किसी खाते की ज़रूरत नहीं है। फिर भी, सेवा चलाने के लिए कुछ तकनीकी जानकारी संसाधित होती है:
+PrimeFeed ऐप Grow Media (PrimeFeed Team) द्वारा चलाया जाता है। ख़बरें पढ़ने के लिए किसी अकाउंट या साइन-इन की ज़रूरत नहीं है। यह नीति बताती है कि ऐप कौन-सी जानकारी आपके डिवाइस पर रखता है, कौन-सी जानकारी सर्वर या तीसरी-पक्ष सेवाओं तक जाती है, और आप उसे हटवाने के लिए क्या कर सकते हैं।
 
-- **ऐप उपयोग के समेकित आँकड़े** — PrimeFeed ऐप Firebase Analytics का उपयोग करता है। इसमें यह दर्ज होता है कि कौन-सी खबर खोली गई, उसकी श्रेणी क्या थी और ऐप की भाषा कौन-सी है। ये आँकड़े समेकित (aggregate) रूप में देखे जाते हैं।
-- **पुश नोटिफ़िकेशन** — ब्रेकिंग खबरों के नोटिफ़िकेशन Firebase Cloud Messaging (FCM) के माध्यम से भेजे जाते हैं।
-- **टिप्पणियाँ और लाइक** — ऐप में टिप्पणी या लाइक करने पर Firebase की गुमनाम (anonymous) पहचान और Firestore डेटाबेस का उपयोग होता है, ताकि टिप्पणियाँ दिखाई जा सकें और दुरुपयोग रोका जा सके।
-- **वेबसाइट प्राथमिकताएँ** — इस वेबसाइट पर भाषा या ज़िले जैसी प्राथमिकताएँ आपके अपने डिवाइस पर ही सहेजी जाती हैं; इन्हें पढ़ने के लिए कोई खाता नहीं बनता।
+## आपके डिवाइस पर सहेजी जानकारी
 
-## हम जानकारी का उपयोग किस लिए करते हैं
+सेटअप और इस्तेमाल के दौरान ऐप आपके डिवाइस के लोकल स्टोरेज में ये चीज़ें सहेजता है: आपका चुना हुआ नाम, राज्य, ज़िला, पसंद की ख़बर-श्रेणियाँ, भाषा, थीम और अक्षर-आकार की पसंद, बुकमार्क, पढ़ी हुई ख़बरों का इतिहास, नोटिफ़िकेशन स्विच की स्थिति, आपने किन ख़बरों को लाइक किया है उनकी सूची, और ऑफ़लाइन पढ़ने के लिए ख़बरों की सहेजी प्रति। यह जानकारी आपकी होम स्क्रीन और ज़िले की ख़बरों को आपकी पसंद के हिसाब से दिखाने के लिए इस्तेमाल होती है। आपका नाम सिर्फ़ तब सर्वर पर जाता है जब आप कोई टिप्पणी पोस्ट करते हैं, जहाँ वह सार्वजनिक रूप से दिखता है।
 
-- खबरें दिखाने और सेवा चलाने के लिए
-- कौन-सी श्रेणियाँ पाठकों के लिए उपयोगी हैं, यह समेकित रूप से समझने के लिए
-- टिप्पणियों में दुरुपयोग और स्पैम रोकने के लिए
+## ज़िले की ख़बरें और फ़ीड डाउनलोड
 
-## हम क्या नहीं करते
+ख़बरों की फ़ीड सार्वजनिक फ़ाइलों से डाउनलोड होती है। आपके ज़िले की ख़बरें लाने के लिए ऐप आपके राज्य और ज़िले के नाम से बना एक छोटा पहचान-शब्द (district slug, जैसे state--district.json) फ़ीड होस्ट करने वाले सर्वर/CDN को भेजता है — इसलिए यह कहना सही नहीं होगा कि आपका ज़िला कभी डिवाइस से बाहर नहीं जाता; ज़िले का slug उस फ़ाइल के पते का हिस्सा बनकर जाता है। इसी तरह, हर इंटरनेट अनुरोध की तरह, फ़ीड, फ़ोटो और ऑडियो डाउनलोड करते समय आपका IP पता और डिवाइस/ब्राउज़र की सामान्य तकनीकी जानकारी उन सर्वरों तक पहुँचती है, जो अपने सामान्य सर्वर लॉग रख सकते हैं। आपका नाम Analytics या फ़ीड सर्वर को नहीं भेजा जाता।
 
-- हम आपकी व्यक्तिगत जानकारी किसी को बेचते नहीं हैं।
-- पढ़ने के लिए हम नाम, फ़ोन नंबर या ईमेल नहीं माँगते।
+## टिप्पणियाँ और लाइक्स
 
-## तृतीय-पक्ष सेवाएँ
+टिप्पणियाँ और लाइक्स Firebase (Google की सेवा) का इस्तेमाल करते हैं, जिसमें गुमनाम (anonymous) साइन-इन होता है — आपको कोई अकाउंट नहीं बनाना पड़ता, लेकिन Firebase आपके ऐप इंस्टॉल के लिए एक गुमनाम यूज़र आईडी (UID) बनाता है। जब आप टिप्पणी पोस्ट करते हैं तो सर्वर पर ये चीज़ें सहेजी जाती हैं: आपका चुना हुआ नाम, टिप्पणी का पाठ, सर्वर का समय (timestamp) और आपकी गुमनाम UID। टिप्पणियाँ सार्वजनिक होती हैं: नाम, पाठ और समय दूसरे पाठकों को दिखते हैं। लाइक आपकी गुमनाम UID से जुड़ा होता है (किस ख़बर को किस UID ने लाइक किया); लाइक दोबारा दबाकर आप अपना लाइक हटा सकते हैं। टिप्पणी या लाइक हटवाने के लिए नीचे दिए ईमेल पर लिखें। यह सुविधा कभी-कभी उपलब्ध नहीं भी हो सकती है; उस स्थिति में टिप्पणी/लाइक पोस्ट नहीं होगा।
 
-ऐप Google Firebase सेवाओं (Analytics, Cloud Messaging, Authentication, Firestore) का उपयोग करता है। इन सेवाओं पर Google की अपनी गोपनीयता नीति लागू होती है।
+## सूचनाएँ (नोटिफ़िकेशन), FCM टोकन और Installation ID
+
+ब्रेकिंग ख़बरों के अलर्ट के लिए ऐप Firebase Cloud Messaging (FCM) का इस्तेमाल करता है और “breaking” टॉपिक से जुड़ता है। इसके लिए Firebase आपके ऐप इंस्टॉल के लिए एक FCM registration token और एक Firebase Installation ID बनाता है; ये पहचान-संकेत Google के सर्वर पर रहते हैं ताकि अलर्ट आपके डिवाइस तक पहुँच सके। ऐप का “ब्रेकिंग” स्विच बंद करने से ऐप उस टॉपिक से हट जाता है और ब्रेकिंग ख़बरों के सिस्टम नोटिफ़िकेशन बंद हो जाते हैं; बाकी स्विच ऐप की नोटिफ़िकेशन सूची को नियंत्रित करते हैं। सिस्टम नोटिफ़िकेशन आप कभी भी अपनी Android सेटिंग्स से भी बंद कर सकते हैं। ऐप अनइंस्टॉल करने या ऐप डेटा साफ़ करने पर नया टोकन/Installation ID बन सकता है और पुराना अमान्य हो जाता है।
+
+## ऐप के इस्तेमाल के आँकड़े (Firebase Analytics)
+
+ऐप को बेहतर बनाने के लिए Firebase Analytics से इस्तेमाल के आँकड़े मिलते हैं। इसमें शामिल हैं: (1) ऐप द्वारा भेजे गए इवेंट — जैसे कौन-सी ख़बर खोली गई (ख़बर की ID, उसकी श्रेणी और भाषा), ऐप की भाषा, और नोटिफ़िकेशन टोकन पंजीकरण का इवेंट; (2) Analytics द्वारा स्वतः एकत्र की जाने वाली जानकारी — ऐप-इंस्टॉल की गुमनाम पहचान (app-instance ID), डिवाइस और ऑपरेटिंग सिस्टम की जानकारी, ऐप संस्करण, सत्र (session) की जानकारी, और IP पते से अनुमानित मोटा (coarse) स्थान, जैसे देश/क्षेत्र। आपका नाम, राज्य या ज़िला Analytics इवेंट के साथ नहीं भेजा जाता, और ऐप आपकी सटीक (precise) लोकेशन नहीं माँगता।
+
+## विज्ञापन (Google AdMob) और सहमति
+
+ऐप Google AdMob से विज्ञापन दिखाता है। विज्ञापन दिखाने, मापने और धोखाधड़ी रोकने के लिए AdMob और उसके विज्ञापन साझेदार (advertising partners) आपके डिवाइस की advertising ID, IP पता, डिवाइस/ऐप की तकनीकी जानकारी और विज्ञापन के साथ आपके इंटरैक्शन का इस्तेमाल कर सकते हैं; Android के Ad Services के ज़रिए Topics और Attribution जैसी जानकारी भी इस्तेमाल हो सकती है, और ऐप-समूह पहचान (App Set ID) का इस्तेमाल हो सकता है। जहाँ क़ानूनन ज़रूरी हो (जैसे EEA/UK), विज्ञापन से पहले Google के consent फ़ॉर्म (UMP) से आपकी सहमति ली जाती है, और जहाँ उपलब्ध हो, ऐप की Settings में “Ad consent” विकल्प से आप अपनी पसंद बाद में बदल सकते हैं। आप Android सेटिंग्स से अपनी advertising ID रीसेट या डिलीट भी कर सकते हैं। इस डेटा का प्रबंधन Google और उसके साझेदारों की अपनी नीतियों के तहत होता है।
+
+## तीसरी-पक्ष सेवाएँ
+
+ऐप इन सेवाओं का इस्तेमाल करता है: Google Firebase (टिप्पणियाँ, लाइक्स, गुमनाम साइन-इन, मैसेजिंग, Installation ID और Analytics), Google AdMob और उसका consent फ़ॉर्म (विज्ञापन), GitHub (ख़बर-फ़ीड, ज़िला फ़ाइलें, फ़ोटो, ऑडियो और संस्करण फ़ाइल की होस्टिंग — raw.githubusercontent.com, api.github.com और github.io पतों से), jsDelivr और Statically CDN (उन्हीं सार्वजनिक फ़ाइलों की तेज़ प्रति), Netlify (PrimeFeed वेबसाइट और ऐप डाउनलोड फ़ाइल की होस्टिंग), और gstatic.com (Firebase की वेब लाइब्रेरी डाउनलोड करने के लिए)। जब आप किसी ख़बर को शेयर करने का बटन दबाते हैं, तभी ख़बर का लिंक आपके चुने हुए ऐप (जैसे WhatsApp, X, Facebook या Telegram) को जाता है — यह आपके द्वारा शुरू किया गया कार्य है। ऐप के अक्षर (fonts) ऐप के अंदर ही शामिल हैं; ऐप Google Fonts से कुछ डाउनलोड नहीं करता।
+
+## डेटा कितने समय तक रहता है
+
+आपके डिवाइस पर सहेजी जानकारी तब तक रहती है जब तक आप ऐप का डेटा साफ़ न करें या ऐप अनइंस्टॉल न कर दें। सार्वजनिक टिप्पणियाँ तब तक रहती हैं जब तक उन्हें आपके अनुरोध पर या मॉडरेशन में हटाया न जाए। लाइक तब तक रहता है जब तक आप उसे हटाएँ नहीं या हटाने का अनुरोध न करें। Analytics, विज्ञापन, FCM टोकन/Installation ID और सर्वर लॉग से जुड़ा डेटा Google और संबंधित सेवा-प्रदाताओं की अपनी retention नीतियों के अनुसार रहता है।
+
+## आपके विकल्प और डेटा हटाना
+
+आप ये कर सकते हैं: (1) ऐप की Settings से नाम, राज्य, ज़िला और पसंद बदलें; (2) Android सेटिंग्स से ऐप डेटा साफ़ करें या ऐप अनइंस्टॉल करें — इससे डिवाइस पर सहेजी जानकारी हट जाती है; (3) लाइक दोबारा दबाकर अपना लाइक हटाएँ; (4) ऐप या Android सेटिंग्स से नोटिफ़िकेशन बंद करें; (5) Android सेटिंग्स से advertising ID रीसेट/डिलीट करें और, जहाँ उपलब्ध हो, ऐप की Settings के “Ad consent” विकल्प से विज्ञापन सहमति बदलें; (6) टिप्पणी या अन्य डेटा हटवाने के लिए primefeedindia@gmail.com पर लिखें — टिप्पणी का पाठ, ख़बर का शीर्षक/लिंक, दिखने वाला नाम और तारीख़ लिखने से उसे ढूँढने में मदद मिलेगी। चूँकि साइन-इन गुमनाम है, हम आपकी पहचान की पुष्टि के लिए आपसे कुछ जानकारी माँग सकते हैं। सभी डेटा HTTPS (एन्क्रिप्टेड) कनेक्शन से भेजा जाता है।
+
+## इस नीति में बदलाव
+
+यह नीति समय-समय पर बदल सकती है। बदलाव होने पर इस पेज पर नई प्रभावी तारीख़ के साथ अद्यतन नीति प्रकाशित की जाएगी।
 
 ## संपर्क
 
-गोपनीयता से जुड़े किसी प्रश्न के लिए: primefeedindia@gmail.com
+गोपनीयता से जुड़े सवालों या डेटा हटाने के अनुरोध के लिए Grow Media (PrimeFeed Team) को primefeedindia@gmail.com पर लिखें।
+
+## Who we are
+
+The PrimeFeed app is operated by Grow Media (PrimeFeed Team). You do not need an account or sign-in to read news. This policy explains what the app stores on your device, what information reaches servers or third-party services, and how you can ask for it to be deleted.
+
+## Information stored on your device
+
+During setup and use, the app stores the following in your device's local storage: the display name you chose, your state, district and news-category interests, language, theme and text-size preferences, bookmarks, reading history, notification-switch settings, the list of stories you have liked, and a saved copy of the news for offline reading. This is used to personalise your home screen and to show your district's news. Your name is sent to a server only if you post a comment, where it is shown publicly.
+
+## District news and feed downloads
+
+The news feed is downloaded from public files. To fetch your district's news, the app sends a short identifier built from your state and district names (a district slug, for example state--district.json) to the server/CDN hosting the feed — so it would not be accurate to say your district never leaves your device; the district slug travels as part of that file's address. As with any internet request, your IP address and general technical information about your device/browser also reach those servers when the feed, photos and audio are downloaded, and those servers may keep their normal server logs. Your name is not sent to Analytics or to the feed servers.
+
+## Comments and likes
+
+Comments and likes use Firebase, a Google service, with anonymous sign-in — you do not create an account, but Firebase creates an anonymous user ID (UID) for your app install. When you post a comment, the server stores your chosen display name, the comment text, the server timestamp and your anonymous UID. Comments are public: the name, text and time are visible to other readers. A like is stored against your anonymous UID (which UID liked which story); tapping Like again removes your like. To have a comment or like removed, write to the email below. This feature may occasionally be unavailable, in which case a comment/like will not be posted.
+
+## Notifications, FCM token and Installation ID
+
+For breaking-news alerts the app uses Firebase Cloud Messaging (FCM) and subscribes to a “breaking” topic. For this, Firebase creates an FCM registration token and a Firebase Installation ID for your app install; these identifiers are held on Google's servers so alerts can reach your device. Turning the app's Breaking switch off unsubscribes the app from that topic and stops breaking-news system notifications; the other switches control the app's notification list. You can also turn system notifications off at any time in your Android settings. Uninstalling the app or clearing app data can create a new token/Installation ID and invalidates the old one.
+
+## Usage statistics (Firebase Analytics)
+
+Firebase Analytics gives us usage statistics to improve the app. This includes: (1) events the app sends — such as which story was opened (the story's ID, its category and language), the app language, and a notification-token registration event; and (2) information Analytics collects automatically — an anonymous app-instance ID, device and operating-system information, app version, session information, and coarse location (such as country/region) derived from your IP address. Your name, state or district are not sent with Analytics events, and the app does not request your precise location.
+
+## Advertising (Google AdMob) and consent
+
+The app shows ads through Google AdMob. To serve and measure ads and prevent fraud, AdMob and its advertising partners may use your device's advertising ID, IP address, technical device/app information and your interactions with ads; information such as Topics and Attribution may be used through Android Ad Services, and an App Set ID may be used. Where legally required (for example in the EEA/UK), your consent is requested through Google's consent form (UMP) before ads are requested, and where available, you can change your choice later from the “Ad consent” option in the app's Settings. You can also reset or delete your advertising ID in your Android settings. Google's and its partners' own policies govern how that data is handled.
+
+## Third-party services
+
+The app uses: Google Firebase (comments, likes, anonymous sign-in, messaging, Installation ID and Analytics), Google AdMob and its consent form (ads), GitHub (hosting of the news feed, district files, photos, audio and the version file — via raw.githubusercontent.com, api.github.com and github.io addresses), the jsDelivr and Statically CDNs (fast copies of the same public files), Netlify (hosting of the PrimeFeed website and the app download file), and gstatic.com (to download the Firebase web library). A story link goes to an app you choose (such as WhatsApp, X, Facebook or Telegram) only when you tap a share button — that is an action you start. The app's fonts are bundled inside the app; the app does not download anything from Google Fonts.
+
+## How long data is kept
+
+Information stored on your device stays there until you clear the app's data or uninstall the app. Public comments remain until they are removed on your request or through moderation. A like remains until you remove it or ask for its removal. Data relating to Analytics, advertising, the FCM token/Installation ID and server logs is kept in line with Google's and the relevant providers' own retention policies.
+
+## Your choices and deleting data
+
+You can: (1) change your name, state, district and interests in the app's Settings; (2) clear the app's data or uninstall the app in your Android settings — this removes information stored on your device; (3) tap Like again to remove your like; (4) turn notifications off in the app or in Android settings; (5) reset/delete your advertising ID in Android settings and, where available, change ad consent from the “Ad consent” option in the app's Settings; (6) write to primefeedindia@gmail.com to ask for a comment or other data to be deleted — including the comment text, the story title/link, the display name shown and the date helps us find it. Because sign-in is anonymous, we may ask you for some information to confirm the request is yours. All data is sent over HTTPS (encrypted) connections.
+
+## Changes to this policy
+
+This policy may change from time to time. When it does, the updated policy will be published on this page with a new effective date.
+
+## Contact
+
+For privacy questions or deletion requests, write to Grow Media (PrimeFeed Team) at primefeedindia@gmail.com.
+
+Terms of Use / उपयोग की शर्तें

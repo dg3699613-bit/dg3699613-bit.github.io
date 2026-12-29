@@ -1,28 +1,93 @@
-# नियम व शर्तें — PrimeFeed
+# PrimeFeed — Terms of Use / उपयोग की शर्तें
 
-**DRAFT / मसौदा** — यह पेज मसौदा है। अंतिम रूप वेबसाइट लॉन्च (Phase 8) से पहले स्वीकृत होगा।
+Effective: 29 December 2026 · Grow Media (PrimeFeed Team) · primefeedindia@gmail.com
 
-## सेवा का उपयोग
+## व्यक्तिगत उपयोग
 
-- PrimeFeed की खबरें व्यक्तिगत, ग़ैर-व्यावसायिक पढ़ने के लिए हैं।
-- वेबसाइट और ऐप की सामग्री को बिना अनुमति बड़े पैमाने पर दोबारा प्रकाशित करना अनुमत नहीं है; छोटा उद्धरण स्रोत के उल्लेख (PrimeFeed) के साथ दिया जा सकता है।
-- सेवा को बाधित करने, स्वचालित तरीक़े से बड़े पैमाने पर सामग्री निकालने (scraping) या सुरक्षा उपायों को तोड़ने का प्रयास न करें।
+PrimeFeed आपकी व्यक्तिगत पढ़ाई के लिए है। कृपया ऐप की सामग्री को व्यावसायिक रूप से कॉपी या आगे न बाँटें। ऐप का इस्तेमाल करके आप इन शर्तों और हमारी गोपनीयता नीति से सहमत होते हैं।
 
-## सामग्री के बारे में
+## ख़बरों की सामग्री
 
-- हर खबर प्रकाशन से पहले सत्यापित की जाती है, फिर भी बदलती परिस्थितियों में तथ्य बदल सकते हैं। ग़लती मिलने पर हम सुधार प्रकाशित करते हैं — हमारी संपादकीय नीति देखें।
-- खबरों में दी गई जानकारी सामान्य सूचना के लिए है; यह किसी पेशेवर सलाह (कानूनी, वित्तीय, चिकित्सीय) का विकल्प नहीं है।
-- तृतीय-पक्ष लिंक (जैसे मूल स्रोत पोस्ट) की सामग्री के लिए संबंधित तृतीय पक्ष ज़िम्मेदार है।
+लेख सार्वजनिक स्रोतों से रिपोर्ट किए गए सारांश हैं। लेखों के साथ फ़ोटो क्रेडिट दिखाए जाते हैं। हम जानकारी सही रखने की कोशिश करते हैं, फिर भी ग़लतियाँ हो सकती हैं और ख़बरें बाद में सुधारी जा सकती हैं; महत्वपूर्ण फ़ैसले किसी एक ख़बर पर आधारित न करें। ऑफ़लाइन होने पर ऐप पहले से सहेजी हुई पुरानी ख़बरें दिखा सकता है।
 
-## बौद्धिक संपदा
+## टिप्पणियाँ और लाइक्स
 
-- PrimeFeed का नाम, लोगो और मूल लेखन PrimeFeed के पास सुरक्षित हैं।
-- खबरों के साथ छपने वाली तस्वीरें उनके मूल स्रोत के श्रेय (credit) के साथ प्रकाशित होती हैं; उनके अधिकार संबंधित अधिकार-धारकों के पास रहते हैं।
+टिप्पणियाँ क़ानूनी और सम्मानजनक होनी चाहिए। अपमानजनक, ग़ैरक़ानूनी, भ्रामक या स्पैम टिप्पणियाँ बिना सूचना हटाई जा सकती हैं, और बार-बार नियम तोड़ने पर टिप्पणी सुविधा रोकी जा सकती है। टिप्पणी पोस्ट करके आप हमें उसे ऐप में सार्वजनिक रूप से दिखाने की अनुमति देते हैं; टिप्पणी की ज़िम्मेदारी आपकी अपनी है। टिप्पणी हटवाने के लिए primefeedindia@gmail.com पर लिखें।
 
-## सेवा में बदलाव
+## विज्ञापन
 
-हम सेवा या इन शर्तों में बदलाव कर सकते हैं। महत्वपूर्ण बदलाव इसी पेज पर अद्यतन तिथि के साथ सूचित किए जाएँगे।
+ऐप Google AdMob के विज्ञापन दिखाता है। विज्ञापनों की सामग्री विज्ञापनदाताओं की ज़िम्मेदारी है; किसी विज्ञापन पर क्लिक करके आप तीसरी-पक्ष वेबसाइट/ऐप पर जा सकते हैं, जहाँ उनकी अपनी शर्तें और नीतियाँ लागू होती हैं।
+
+## सूचनाएँ
+
+ब्रेकिंग ख़बरों के अलर्ट, जब यह सेवा सक्रिय हो, Firebase Cloud Messaging से भेजे जा सकते हैं; यह सेवा हर समय सक्रिय होना ज़रूरी नहीं है। अलर्ट का समय पर पहुँचना आपके डिवाइस, नेटवर्क और Android सेटिंग्स पर निर्भर करता है; हम हर अलर्ट के पहुँचने की गारंटी नहीं देते। नोटिफ़िकेशन आप ऐप या Android सेटिंग्स से कभी भी बंद कर सकते हैं।
+
+## ऐप अपडेट
+
+नया संस्करण उपलब्ध होने पर ऐप में सूचना दिख सकती है। अपडेट के लिए ऐप आपको आधिकारिक डाउनलोड लिंक पर ले जा सकता है, जहाँ से आपको ऐप फ़ाइल स्वयं डाउनलोड और इंस्टॉल करनी होती है। सिर्फ़ ऐप में दिखाए गए आधिकारिक लिंक से ही अपडेट करें; किसी अन्य स्रोत से मिली फ़ाइल इंस्टॉल न करें।
+
+## तीसरी-पक्ष लिंक और शेयर
+
+ख़बरें शेयर करने या बाहरी लिंक खोलने पर आप तीसरी-पक्ष ऐप/वेबसाइट पर जा सकते हैं। उन सेवाओं की सामग्री और नीतियों के लिए हम ज़िम्मेदार नहीं हैं।
+
+## सेवा की उपलब्धता
+
+हम यह गारंटी नहीं देते कि सेवा हमेशा या बिना रुकावट उपलब्ध रहेगी। सुविधाएँ (जैसे टिप्पणियाँ, लाइक्स, ऑडियो या नोटिफ़िकेशन) समय के साथ बदल सकती हैं या अस्थायी रूप से बंद हो सकती हैं।
+
+## दायित्व की सीमा
+
+क़ानून द्वारा अनुमत सीमा तक, ऐप और उसकी सामग्री “जैसी है” आधार पर दी जाती है, और ऐप के इस्तेमाल से होने वाले किसी अप्रत्यक्ष नुक़सान के लिए Grow Media (PrimeFeed Team) ज़िम्मेदार नहीं होगा।
+
+## शर्तों में बदलाव
+
+ये शर्तें समय-समय पर बदल सकती हैं। बदलाव होने पर इस पेज पर नई प्रभावी तारीख़ के साथ अद्यतन शर्तें प्रकाशित की जाएँगी; उसके बाद ऐप का इस्तेमाल जारी रखना नई शर्तों की स्वीकृति माना जाएगा।
 
 ## संपर्क
 
-प्रश्नों के लिए: primefeedindia@gmail.com
+इन शर्तों के बारे में सवाल हो तो Grow Media (PrimeFeed Team) को primefeedindia@gmail.com पर लिखें।
+
+## Personal use
+
+PrimeFeed is provided for your personal reading. Please do not copy or redistribute the app's content commercially. By using the app you agree to these terms and to our Privacy Policy.
+
+## News content
+
+Articles are summaries reported from public sources. Photo credits are shown with the articles. We work to keep information accurate, but mistakes can happen and stories may later be corrected; important decisions should not rely on a single news report. When you are offline, the app may show previously saved, older news.
+
+## Comments and likes
+
+Comments must be lawful and respectful. Comments that are abusive, unlawful, misleading or spam may be removed without notice, and repeated violations may lead to the comment feature being restricted. By posting a comment you give us permission to display it publicly in the app; you are responsible for your own comment. To have a comment removed, write to primefeedindia@gmail.com.
+
+## Advertising
+
+The app shows ads through Google AdMob. Ad content is the advertisers' responsibility; tapping an ad may take you to a third-party website/app, where their own terms and policies apply.
+
+## Notifications
+
+Breaking-news alerts may be sent through Firebase Cloud Messaging when this service is active; the service is not guaranteed to be active at all times. Timely delivery depends on your device, network and Android settings; we do not guarantee that every alert will arrive. You can turn notifications off at any time in the app or in Android settings.
+
+## App updates
+
+When a new version is available, a notice may appear in the app. For an update, the app may take you to the official download link, from where you download and install the app file yourself. Only update from the official link shown in the app; do not install files received from any other source.
+
+## Third-party links and sharing
+
+Sharing a story or opening an external link may take you to a third-party app/website. We are not responsible for those services' content or policies.
+
+## Service availability
+
+We do not guarantee that the service will always be available or uninterrupted. Features (such as comments, likes, audio or notifications) may change over time or be temporarily unavailable.
+
+## Limitation of liability
+
+To the extent permitted by law, the app and its content are provided “as is”, and Grow Media (PrimeFeed Team) will not be liable for any indirect loss arising from use of the app.
+
+## Changes to these terms
+
+These terms may change from time to time. When they do, the updated terms will be published on this page with a new effective date; continuing to use the app after that counts as acceptance of the new terms.
+
+## Contact
+
+Questions about these terms: Grow Media (PrimeFeed Team), primefeedindia@gmail.com.
+
+Privacy Policy / गोपनीयता नीति
