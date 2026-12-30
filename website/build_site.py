@@ -1270,6 +1270,12 @@ def build_root_files(config, feed, articles, states_sorted, records,
                       "google.com, pub-5114107502604049, DIRECT, "
                       "f08c47fec0942fa0\n")
 
+    # app-ads.txt — AdMob authorised-sellers line; AdMob looks for it
+    # at the domain root (added 30 Dec 2026, security fix).
+    atomic_write_text(out_dir / "app-ads.txt",
+                      "google.com, pub-5114107502604049, DIRECT, "
+                      "f08c47fec0942fa0\n")
+
     brand = config.get("brand") or {}
     manifest = {"name": "PrimeFeed", "short_name": "PrimeFeed",
                 "description": config.get("tagline_en", ""),
