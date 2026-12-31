@@ -441,8 +441,14 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .header-in { padding-top: 12px; padding-bottom: 12px; }
   .brand-name { font-size: 26px; }
   .brand-tagline { font-size: 12.5px; }
-  .header-actions { width: 100%; }
-  .search-box { flex: 1; min-width: 0; }
+  .topbar-in { flex-wrap: wrap; gap: 4px 10px; }
+  .topbar-date { font-size: 12px; }
+  .topbar-links { gap: 12px; margin-left: auto; }
+  .brand { min-width: 0; }
+  .brand-icon { width: 40px; height: 40px; }
+  .header-actions { width: 100%; gap: 8px; }
+  .search-box { flex: 1 1 140px; min-width: 0; }
+  .live-btn, .app-btn { padding: 8px 12px; font-size: 13px; }
   .listen-btn { display: none; }
   .hero-title { font-size: 23px; }
   .hero-body { padding: 14px 16px 16px; }

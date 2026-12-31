@@ -21,6 +21,15 @@ header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;box-sh
 @keyframes pl{50%{opacity:.25}}
 .langbtn{background:var(--gold);border:0;color:#231a00;font-weight:800;border-radius:999px;padding:7px 14px;cursor:pointer;font-size:13px}
 .appbtn{background:var(--red);color:#fff;font-weight:800;border-radius:999px;padding:7px 14px;font-size:13px;text-decoration:none;white-space:nowrap}
+@media(max-width:640px){
+.hin{flex-wrap:wrap;padding:8px 10px;gap:7px 8px}
+.hin img{width:32px;height:32px;border-radius:8px;flex:none}
+.brand{font-size:17px;flex:1 1 auto;min-width:0;line-height:1.15}
+.brand small{font-size:11px;white-space:normal}
+.live-dot{margin-left:0;flex:none;font-size:12px}
+.appbtn{margin-left:auto;padding:6px 11px;font-size:12px}
+.langbtn{padding:6px 11px;font-size:12px;flex:none}
+}
 #appBanner{display:flex;align-items:center;gap:12px;background:var(--navy);color:#fff;border:2px solid var(--gold);border-radius:14px;padding:12px 14px;margin-bottom:12px}
 #appBanner .ab-tx{flex:1;min-width:0}
 #appBanner b{font-size:15.5px;display:block}
