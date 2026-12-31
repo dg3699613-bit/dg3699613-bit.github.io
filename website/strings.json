@@ -97,7 +97,8 @@
   "states_title": "Choose a State",
   "top_links_label": "Top links",
   "trending": "Trending",
-  "verified_count": "%d verified stories"
+  "verified_count": "%d verified stories",
+  "home_title": "PrimeFeed — Hindi English News, District News, Latest News"
  },
  "hi": {
   "app_band_text": "खबरें सुनिए भी — हर खबर का ऑडियो, ऑफ़लाइन पढ़ने की सुविधा और अपने ज़िले की खबरें सबसे पहले।",
@@ -197,6 +198,7 @@
   "states_title": "राज्य चुनें",
   "top_links_label": "शीर्ष लिंक",
   "trending": "ट्रेंडिंग",
-  "verified_count": "%d सत्यापित खबरें"
+  "verified_count": "%d सत्यापित खबरें",
+  "home_title": "PrimeFeed — हिंदी समाचार, ज़िला खबरें, ताज़ा न्यूज़"
  }
 }
