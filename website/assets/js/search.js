@@ -14,6 +14,7 @@
      total. Templates come from strings.json via the search page markup
      (data-count-template / data-showing-template on #search-status). */
   var PAGE = 60;
+  var CATCOLOR = {india:"#e8590c",sports:"#1971c2",state:"#2f9e44",politics:"#862e9c",entertainment:"#c2185b",business:"#0b7285",world:"#1971c2",viral:"#e64980",technology:"#364fc7",education:"#e67700",health:"#2b8a3e",weather:"#1098ad",govtschemes:"#087f5b",agriculture:"#66a80f",science:"#5f3dc4",lifestyle:"#a61e4d",crime:"#414c5c",dharm:"#b45309",rozgar:"#33567f"};
   var allHits = [];
   var shownCount = PAGE;
   function fill(tpl, total, shown) {
@@ -31,7 +32,7 @@
     emptyBox.hidden = total > 0;
     if (moreBtn) moreBtn.hidden = shown >= total;
     results.innerHTML = allHits.slice(0, shown).map(function (e) {
-      return '<article class="card"><div class="card-body">' +
+      return '<article class="card" style="--cat:' + (CATCOLOR[e.category] || "#5c636e") + '"><div class="card-body">' +
         '<h3 class="card-title"><a href="' + esc(e.url) + '">' + esc(e.title) + "</a></h3>" +
         '<p class="card-time">' + esc((e.publishedAt || "").slice(0, 10)) + "</p>" +
         '<p class="hero-summary">' + esc(e.summary) + "</p></div></article>";

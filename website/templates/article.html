@@ -29,7 +29,7 @@
       <span>{{reading_time}}</span>
     </p>
     <div class="article-tags">
-      <a class="tag-chip tag-cat" href="{{category_href}}">{{category_label}}</a>
+      <a class="tag-chip tag-cat" style="--cat:{{category_color}}" href="{{category_href}}">{{category_label}}</a>
       {{#sub}}<span class="tag-chip">{{sub}}</span>{{/sub}}
       {{#has_state}}{{#state_linked}}<a class="tag-chip" href="{{state_href}}">{{state}}</a>{{/state_linked}}{{^state_linked}}<span class="tag-chip">{{state}}</span>{{/state_linked}}{{/has_state}}
       {{#has_district}}{{#district_linked}}<a class="tag-chip" href="{{district_href}}">{{district}}</a>{{/district_linked}}{{^district_linked}}<span class="tag-chip">{{district}}</span>{{/district_linked}}{{/has_district}}

@@ -19,7 +19,7 @@
     <a href="{{home_href}}">{{s.breadcrumb_home}}</a> <span aria-hidden="true">›</span>
     <span class="breadcrumb-current">{{category_label}}</span>
   </nav>
-  <section class="section-block">
+  <section class="section-block" style="--cat:{{category_color}}">
     <div class="section-head"><h1 class="cat-title">{{category_label}}</h1><span class="section-rule" aria-hidden="true"></span></div>
     <p class="cat-count">{{count_text}}</p>
     <div class="card-grid">{{#items}}{{> card}}{{/items}}</div>

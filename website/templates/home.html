@@ -29,7 +29,7 @@
 
   <section class="hero-wrap" aria-label="{{s.hero_chip}}">
     {{#hero}}
-    <article class="hero-card">
+    <article class="hero-card" style="--cat:{{category_color}}">
       <div class="hero-media">
         {{#has_image}}<img src="{{image}}" alt="{{title}}" fetchpriority="high" onerror="this.classList.add('img-failed')">{{/has_image}}
         <span class="chip chip-hero"><span class="ticker-dot" aria-hidden="true"></span>{{s.hero_chip}}</span>
@@ -47,7 +47,7 @@
       <ul class="latest-list">
         {{#latest}}<li class="latest-item">
           <a href="{{href}}">{{title}}</a>
-          <span class="latest-meta">{{category_label}} · {{time_rel}}</span>
+          <span class="latest-meta" style="--cat:{{category_color}}"><span class="latest-cat">{{category_label}}</span> · {{time_rel}}</span>
         </li>
         {{/latest}}
       </ul>
@@ -68,7 +68,7 @@
     </aside>
   </section>
 
-  {{#sections}}{{^is_states_block}}<section class="section-block" id="cat-{{id}}" aria-label="{{label}}">
+  {{#sections}}{{^is_states_block}}<section class="section-block" style="--cat:{{color}}" id="cat-{{id}}" aria-label="{{label}}">
     <div class="section-head">
       <h2><a href="{{href}}">{{label}}</a></h2>
       <span class="section-rule" aria-hidden="true"></span>

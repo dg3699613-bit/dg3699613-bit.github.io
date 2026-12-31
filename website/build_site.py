@@ -608,6 +608,7 @@ def base_context(config, strings_all, lang, reference, feed, self_path, other_pa
         "head_extra": build_head_extra(
             config, lang, "PrimeFeed", s["meta_desc_home"], self_path),
         "nav_items": [{"id": c["id"], "label": c[lang],
+                       "color": c.get("color") or "#5c636e",
                        "href": category_url(lang, c["id"])}
                       for c in config["categories"]],
         "legal_links": [{"slug": p["slug"],
@@ -615,6 +616,13 @@ def base_context(config, strings_all, lang, reference, feed, self_path, other_pa
                          "href": "/%s/%s/" % (lang, p["slug"])}
                         for p in config["legal_pages"]],
     }
+
+
+def category_color(config, cat_id):
+    for cat in config["categories"]:
+        if cat["id"] == cat_id:
+            return cat.get("color") or "#5c636e"
+    return "#5c636e"
 
 
 def article_view(article, lang, config, cat_labels, reference, strings_all):
@@ -625,6 +633,7 @@ def article_view(article, lang, config, cat_labels, reference, strings_all):
         "summary": data.get("summary", ""),
         "image": article.get("image") or "",
         "category_label": cat_labels.get(article.get("_cat_id"), ""),
+        "category_color": category_color(config, article.get("_cat_id")),
         "sub": article.get("sub") or "",
         "district": article.get("district") or "",
         "state": article.get("state") or "",
@@ -681,6 +690,7 @@ def build_homepage(config, strings_all, feed, articles, templates, lang,
                      for a in items[:home_cfg["category_section_items"]]]
             sections.append({
                 "id": cat["id"], "label": cat[lang],
+                "color": cat.get("color") or "#5c636e",
                 "href": category_url(lang, cat["id"]),
                 "lead": views[0],
                 "items": views[1:],
@@ -796,6 +806,7 @@ def build_article_page(config, strings_all, feed, article, articles, templates,
         "image": article.get("image") or "",
         "has_image": bool(article.get("image")),
         "category_label": cat_labels.get(article["_cat_id"], ""),
+        "category_color": category_color(config, article["_cat_id"]),
         "category_href": category_url(lang, article["_cat_id"]),
         "sub": article.get("sub") or "",
         "state": state_name,
@@ -845,6 +856,7 @@ def build_category_pages(config, strings_all, feed, articles, templates, lang,
                     (cat[lang], self_path)])])
             ctx.update({
                 "category_label": cat[lang],
+                "category_color": cat.get("color") or "#5c636e",
                 "count_text": s["articles_count"] % len(items),
                 "items": [article_view(a, lang, config, cat_labels, reference, strings_all) for a in chunk],
                 "page_num": page_num,
