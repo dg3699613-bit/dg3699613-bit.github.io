@@ -28,6 +28,7 @@
 <main class="container">
 
   <section class="hero-wrap" aria-label="{{s.hero_chip}}">
+    <div class="hero-col">
     {{#hero}}
     <article class="hero-card" style="--cat:{{category_color}}">
       <div class="hero-media">
@@ -42,6 +43,11 @@
       </div>
     </article>
     {{/hero}}
+    <div class="hero-side-grid">
+      {{#side_stories}}{{> card_small}}
+      {{/side_stories}}
+    </div>
+    </div>
     <div class="latest-panel">
       <h2 class="rail-title">{{s.latest}}</h2>
       <ul class="latest-list">
