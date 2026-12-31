@@ -1276,6 +1276,13 @@ def build_root_files(config, feed, articles, states_sorted, records,
     robots.append("Sitemap: %s" % abs_url(config, "/news-sitemap.xml"))
     atomic_write_text(out_dir / "robots.txt", "\n".join(robots) + "\n")
 
+    # CNAME — GitHub Pages custom domain must ride inside the deploy
+    # artifact, otherwise each Actions deploy drops primefeedindia.com.
+    if base:
+        host = base.split("://", 1)[-1].split("/", 1)[0]
+        if host and not host.endswith(".github.io"):
+            atomic_write_text(out_dir / "CNAME", host + "\n")
+
     # ads.txt — AdSense authorised-sellers line for the PrimeFeed
     # publisher account (added 26 Nov 2026 for the website review).
     atomic_write_text(out_dir / "ads.txt",

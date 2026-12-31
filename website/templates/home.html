@@ -45,9 +45,12 @@
     <div class="latest-panel">
       <h2 class="rail-title">{{s.latest}}</h2>
       <ul class="latest-list">
-        {{#latest}}<li class="latest-item">
-          <a href="{{href}}">{{title}}</a>
-          <span class="latest-meta" style="--cat:{{category_color}}"><span class="latest-cat">{{category_label}}</span> · {{time_rel}}</span>
+        {{#latest}}<li class="latest-item" style="--cat:{{category_color}}">
+          {{#has_image}}<a class="latest-thumb" href="{{href}}" tabindex="-1" aria-hidden="true"><img src="{{image}}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('latest-thumb-ph');this.remove()"></a>{{/has_image}}{{^has_image}}<span class="latest-thumb latest-thumb-ph" aria-hidden="true">P</span>{{/has_image}}
+          <span class="latest-tx">
+            <a href="{{href}}">{{title}}</a>
+            <span class="latest-meta"><span class="latest-cat">{{category_label}}</span> · {{time_rel}}</span>
+          </span>
         </li>
         {{/latest}}
       </ul>
