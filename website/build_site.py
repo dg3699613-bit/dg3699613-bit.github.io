@@ -733,7 +733,7 @@ def build_homepage(config, strings_all, feed, articles, templates, lang,
                                   config, "/%s/search/?q={search_term_string}" % lang)},
                    "query-input": "required name=search_term_string"}}
     ctx["head_extra"] = build_head_extra(
-        config, lang, "PrimeFeed — %s" % ctx["tagline"], s["meta_desc_home"],
+        config, lang, ("PrimeFeed — हिंदी समाचार, ज़िला खबरें | %s" % ctx["tagline"]) if lang == "hi" else ("PrimeFeed — Hindi English News, District News | %s" % ctx["tagline"]), s["meta_desc_home"],
         "/%s/" % lang, image=(hero or {}).get("image", ""),
         json_ld_objs=[org_ld, site_ld])
     ctx.update({
