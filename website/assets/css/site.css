@@ -441,6 +441,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .header-in { padding-top: 12px; padding-bottom: 12px; }
   .brand-name { font-size: 26px; }
   .brand-tagline { font-size: 12.5px; }
+  /* mobile header: sab hisse screen ke andar, kuch kate nahi */
   .topbar-in { flex-wrap: wrap; gap: 4px 10px; }
   .topbar-date { font-size: 12px; }
   .topbar-links { gap: 12px; margin-left: auto; }
