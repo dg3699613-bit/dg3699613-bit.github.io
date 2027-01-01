@@ -46,6 +46,9 @@ PAGE_SIZE = 24
 GENERATOR_VERSION = "phase6-2"
 
 
+INDEXNOW_KEY = "3be98b38b1964ae5a1ca4a4a124ef33d"
+
+
 def atomic_write_text(path, text):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -746,9 +749,11 @@ def build_homepage(config, strings_all, feed, articles, templates, lang,
     ctx = base_context(config, strings_all, lang, reference, feed,
                        "/%s/" % lang, "/%s/" % ("en" if lang == "hi" else "hi"))
     org_ld = {"@context": "https://schema.org", "@type": "Organization",
-              "name": "PrimeFeed", "url": abs_url(config, "/")}
+              "name": "PrimeFeed", "alternateName": ["Prime Feed", "PrimeFeed India"],
+              "url": abs_url(config, "/"),
+              "email": config.get("contact_email", "")}
     site_ld = {"@context": "https://schema.org", "@type": "WebSite",
-               "name": "PrimeFeed", "url": abs_url(config, "/%s/" % lang),
+               "name": "PrimeFeed", "alternateName": ["Prime Feed", "PrimeFeed India"], "url": abs_url(config, "/%s/" % lang),
                "inLanguage": lang,
                "potentialAction": {
                    "@type": "SearchAction",
@@ -1306,6 +1311,11 @@ def build_root_files(config, feed, articles, states_sorted, records,
         host = base.split("://", 1)[-1].split("/", 1)[0]
         if host and not host.endswith(".github.io"):
             atomic_write_text(out_dir / "CNAME", host + "\n")
+
+    # IndexNow key — Bing/Yandex ko nayi khabar turant batane ke liye
+    # (Deepak order 2027-01-01: search me website dikhe). Key file
+    # root par rehti hai; ping build ke baad alag se hota hai.
+    atomic_write_text(out_dir / "%s.txt" % INDEXNOW_KEY, INDEXNOW_KEY + "\n")
 
     # ads.txt — AdSense authorised-sellers line for the PrimeFeed
     # publisher account (added 26 Nov 2026 for the website review).
