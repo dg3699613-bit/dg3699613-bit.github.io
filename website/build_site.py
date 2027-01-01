@@ -113,6 +113,8 @@ def build_head_extra(config, lang, title, description, path, image="",
         '<meta name="robots" content="max-image-preview:large">',
         '<meta name="google-site-verification" content="34UCjfSbqW16XT3lQgUX1UeXwcWVRWgmNdvXJhydRGs">',
         '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5114107502604049" crossorigin="anonymous"></script>',
+        '<script async src="https://www.googletagmanager.com/gtag/js?id=G-WQEBK7GY8X"></script>',
+        '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-WQEBK7GY8X");</script>',
         '<meta property="og:site_name" content="PrimeFeed">',
         '<meta property="og:locale" content="%s">'
         % ("hi_IN" if lang == "hi" else "en_IN"),
