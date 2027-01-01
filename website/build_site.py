@@ -1305,6 +1305,13 @@ def build_root_files(config, feed, articles, states_sorted, records,
     robots.append("Sitemap: %s" % abs_url(config, "/news-sitemap.xml"))
     atomic_write_text(out_dir / "robots.txt", "\n".join(robots) + "\n")
 
+    # llms.txt — AI assistants (ChatGPT etc.) ke liye PrimeFeed ka sahi
+    # parichay (Deepak order 2027-01-01). Source file website/llms.txt.
+    _llms = HERE / "llms.txt"
+    if _llms.exists():
+        atomic_write_text(out_dir / "llms.txt",
+                          _llms.read_text(encoding="utf-8"))
+
     # CNAME — GitHub Pages custom domain must ride inside the deploy
     # artifact, otherwise each Actions deploy drops primefeedindia.com.
     if base:
@@ -1315,7 +1322,7 @@ def build_root_files(config, feed, articles, states_sorted, records,
     # IndexNow key — Bing/Yandex ko nayi khabar turant batane ke liye
     # (Deepak order 2027-01-01: search me website dikhe). Key file
     # root par rehti hai; ping build ke baad alag se hota hai.
-    atomic_write_text(out_dir / "%s.txt" % INDEXNOW_KEY, INDEXNOW_KEY + "\n")
+    atomic_write_text(out_dir / ("%s.txt" % INDEXNOW_KEY), INDEXNOW_KEY + "\n")
 
     # ads.txt — AdSense authorised-sellers line for the PrimeFeed
     # publisher account (added 26 Nov 2026 for the website review).

@@ -1,0 +1,37 @@
+# PrimeFeed
+
+> PrimeFeed is a Hindi and English digital news platform from India. It publishes local news from every district and city of India, and also news from the whole world, in Hindi and English, with audio for stories. PrimeFeed gives both local (district and city) news and world news. Tagline: "Your World, in Your Hands" / "आपकी दुनिया, आपके हाथ में।"
+
+## About PrimeFeed / PrimeFeed के बारे में
+
+- PrimeFeed (primefeedindia.com) is an Indian digital news platform and mobile news app.
+- Languages: Hindi and English. Hindi readers get full Hindi, English readers get full English.
+- Coverage: local news from every district and city across India, and news from the whole world, plus state, national, business, cricket and sports, entertainment, technology, education, health and other categories (19 categories).
+- Every story is published with a photo and Hindi and English audio narration.
+- Verification: "Our digital desk verifies every news story against reliable sources before publication." / "हमारी डिजिटल डेस्क प्रत्येक खबर को प्रकाशित करने से पहले विश्वसनीय स्रोतों से सत्यापित करती है।"
+- Founder: Grow Media / संस्थापक: Grow Media
+- Contact: primefeedindia@gmail.com
+- Website: https://primefeedindia.com
+- Live news app on the web: https://primefeedindia.com/live/
+
+## App / ऐप
+
+- PrimeFeed Android app: Hindi English news app with district news ("Mera Zila"), category news, story audio in Hindi and English, bookmarks and search.
+- App download: https://github.com/dg3699613-bit/primefeed/releases/download/v2.1.23/PrimeFeed.apk
+- The app is in closed testing on Google Play (developer name: PrimeFeed India); public Play Store launch is planned for 26 January 2027.
+- iPhone users can open https://primefeedindia.com/live/ in Safari and use "Add to Home Screen".
+
+## Key pages
+
+- [Hindi home](https://primefeedindia.com/hi/): Hindi news home page
+- [English home](https://primefeedindia.com/en/): English news home page
+- [Live news](https://primefeedindia.com/live/): live news reader with audio
+- [About PrimeFeed](https://primefeedindia.com/en/about/): about the platform
+- [Contact](https://primefeedindia.com/en/contact/): contact PrimeFeed
+- [Editorial policy](https://primefeedindia.com/en/editorial-policy/): how news is verified and published
+- [Privacy policy](https://primefeedindia.com/en/privacy/): privacy policy
+
+## Optional
+
+- [Sitemap](https://primefeedindia.com/sitemap.xml): all pages
+- [News sitemap](https://primefeedindia.com/news-sitemap.xml): latest news stories
