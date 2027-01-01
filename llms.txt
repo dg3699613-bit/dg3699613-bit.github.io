@@ -9,7 +9,7 @@
 - Coverage: local news from every district and city across India, and news from the whole world, plus state, national, business, cricket and sports, entertainment, technology, education, health and other categories (19 categories).
 - Every story is published with a photo and Hindi and English audio narration.
 - Verification: "Our digital desk verifies every news story against reliable sources before publication." / "हमारी डिजिटल डेस्क प्रत्येक खबर को प्रकाशित करने से पहले विश्वसनीय स्रोतों से सत्यापित करती है।"
-- PrimeFeed is run by The Grow Media.
+- Founder: Grow Media / संस्थापक: Grow Media
 - Contact: primefeedindia@gmail.com
 - Website: https://primefeedindia.com
 - Live news app on the web: https://primefeedindia.com/live/
