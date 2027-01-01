@@ -112,7 +112,7 @@ def build_head_extra(config, lang, title, description, path, image="",
         '<link rel="icon" type="image/png" href="/assets/icons/app-icon.png">',
         '<meta name="robots" content="max-image-preview:large">',
         '<meta name="google-site-verification" content="34UCjfSbqW16XT3lQgUX1UeXwcWVRWgmNdvXJhydRGs">',
-        '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5114107502604049" crossorigin="anonymous"></script>',
+        '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8998980578380081" crossorigin="anonymous"></script>',
         '<script async src="https://www.googletagmanager.com/gtag/js?id=G-WQEBK7GY8X"></script>',
         '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-WQEBK7GY8X");</script>',
         '<meta property="og:site_name" content="PrimeFeed">',
@@ -1288,13 +1288,13 @@ def build_root_files(config, feed, articles, states_sorted, records,
     # ads.txt — AdSense authorised-sellers line for the PrimeFeed
     # publisher account (added 26 Nov 2026 for the website review).
     atomic_write_text(out_dir / "ads.txt",
-                      "google.com, pub-5114107502604049, DIRECT, "
+                      "google.com, pub-8998980578380081, DIRECT, "
                       "f08c47fec0942fa0\n")
 
     # app-ads.txt — AdMob authorised-sellers line; AdMob looks for it
     # at the domain root (added 30 Dec 2026, security fix).
     atomic_write_text(out_dir / "app-ads.txt",
-                      "google.com, pub-5114107502604049, DIRECT, "
+                      "google.com, pub-8998980578380081, DIRECT, "
                       "f08c47fec0942fa0\n")
 
     brand = config.get("brand") or {}
