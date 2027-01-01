@@ -6,7 +6,7 @@
 
 - PrimeFeed (primefeedindia.com) is an Indian digital news platform and mobile news app.
 - Languages: Hindi and English. Hindi readers get full Hindi, English readers get full English.
-- Coverage: district-level news from districts across India (793 districts in its coverage list), plus state, national, world, business, cricket and sports, entertainment, technology, education, health and other categories (19 categories).
+- Coverage: district-level news from every district across India, plus state, national, world, business, cricket and sports, entertainment, technology, education, health and other categories (19 categories).
 - Every story is published with a photo and Hindi and English audio narration.
 - Verification: "Our digital desk verifies every news story against reliable sources before publication." / "हमारी डिजिटल डेस्क प्रत्येक खबर को प्रकाशित करने से पहले विश्वसनीय स्रोतों से सत्यापित करती है।"
 - Founder: Deepak (Founder & CEO, The Grow Media | PrimeFeed).
