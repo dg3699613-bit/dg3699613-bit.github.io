@@ -46,6 +46,10 @@ PrimeFeed ऐप Grow Media (PrimeFeed Team) द्वारा चलाया 
 
 यह नीति समय-समय पर बदल सकती है। बदलाव होने पर इस पेज पर नई प्रभावी तारीख़ के साथ अद्यतन नीति प्रकाशित की जाएगी।
 
+## वेबसाइट (primefeedindia.com) — विज्ञापन और आँकड़े
+
+यह वेबसाइट Google AdSense से विज्ञापन दिखाती है और Google Analytics (GA4) से समेकित उपयोग-आँकड़े लेती है। AdSense और Analytics cookies तथा समान तकनीकों का उपयोग कर सकते हैं — विज्ञापन दिखाने, मापने और (जहाँ लागू हो) आपकी रुचि के अनुसार विज्ञापन चुनने के लिए Google और उसके विज्ञापन साझेदार इनका उपयोग कर सकते हैं। आप अपने ब्राउज़र की सेटिंग से cookies बंद या हटा सकते हैं, और Google की विज्ञापन सेटिंग (adssettings.google.com) से व्यक्तिगत विज्ञापन बंद कर सकते हैं। वेबसाइट पर भाषा या ज़िले जैसी पसंद आपके अपने डिवाइस पर ही सहेजी जाती है।
+
 ## संपर्क
 
 गोपनीयता से जुड़े सवालों या डेटा हटाने के अनुरोध के लिए Grow Media (PrimeFeed Team) को primefeedindia@gmail.com पर लिखें।
@@ -93,6 +97,10 @@ You can: (1) change your name, state, district and interests in the app's Settin
 ## Changes to this policy
 
 This policy may change from time to time. When it does, the updated policy will be published on this page with a new effective date.
+
+## Website (primefeedindia.com) — advertising and statistics
+
+This website shows advertising through Google AdSense and collects aggregate usage statistics through Google Analytics (GA4). AdSense and Analytics may use cookies and similar technologies; Google and its advertising partners may use them to serve and measure ads and, where applicable, to select ads based on your interests. You can block or delete cookies in your browser settings, and you can turn off personalised advertising in Google's Ads Settings (adssettings.google.com). Preferences such as language or district on the website are stored only on your own device.
 
 ## Contact
 

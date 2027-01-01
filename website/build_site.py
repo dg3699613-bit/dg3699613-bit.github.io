@@ -11,7 +11,7 @@ Phase 2 builds, for BOTH languages (hi + en):
   * one article page per snapshot article: /<lang>/news/<id>/
   * category pages for all 19 category IDs, paginated 24/page
   * search pages /<lang>/search/ + static indexes /assets/search/<lang>.json
-  * the five DRAFT legal pages under both language trees
+  * the five legal pages under both language trees
   * a device-local "My PrimeFeed" page /<lang>/my/ (saved/history/prefs)
 
 State/district pages are Phase 3; article chips already link to their
@@ -496,6 +496,25 @@ def render_post_card(fields, strings):
     return "".join(out)
 
 
+def _strip_bold(text):
+    text = text.strip()
+    if text.startswith("**") and text.endswith("**") and len(text) > 4:
+        return text[2:-2].strip()
+    return text
+
+
+def _is_subheading(text):
+    """Desk bodies use short standalone paragraphs as sub-headings
+    (sometimes wrapped in **). A short line with no sentence-ending
+    punctuation is a heading, not a paragraph."""
+    plain = _strip_bold(text)
+    if not plain or len(plain) > 110 or "\n" in plain:
+        return False
+    if plain[-1] in ".।!?…:;,":
+        return False
+    return len(plain.split()) <= 16
+
+
 def render_body(body, lang, strings):
     if not body:
         return ""
@@ -517,8 +536,11 @@ def render_body(body, lang, strings):
         if rest:
             if rest.startswith(credit):
                 out.append('<p class="credit-line">%s</p>' % html.escape(rest))
+            elif _is_subheading(rest):
+                out.append("<h2>%s</h2>" % html.escape(_strip_bold(rest)))
             else:
-                out.append("<p>%s</p>" % html.escape(rest))
+                out.append("<p>%s</p>" % _BOLD.sub(r"<strong>\1</strong>",
+                                                    html.escape(rest)))
     return "\n".join(out)
 
 

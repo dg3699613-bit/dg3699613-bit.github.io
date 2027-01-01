@@ -100,13 +100,15 @@
     remember(q);
     renderHits();
   }
+  /* Pre-fill from ?q= at once (header search), before the index
+     download finishes, then auto-run when it arrives. */
+  var q0 = new URLSearchParams(location.search).get("q");
+  if (q0) document.getElementById("q").value = q0;
   fetch("/assets/search/" + lang + ".json")
     .then(function (r) { return r.json(); })
     .then(function (data) {
       index = data;
-      var params = new URLSearchParams(location.search);
-      var q0 = params.get("q");
-      if (q0) { document.getElementById("q").value = q0; run(); }
+      if (q0) run();
     })
     .catch(function () { if (status) status.textContent = ""; });
   var form = document.getElementById("search-form");

@@ -262,8 +262,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .promo-live:hover { color: #fff; }
 .promo-app { background: linear-gradient(120deg, var(--pf-navy) 0%, var(--pf-navy-2) 100%); color: #fff; }
 .promo-app:hover { color: #fff; }
-.promo-epaper { background: var(--pf-surface); color: var(--pf-navy); border: 1px solid var(--pf-border); }
-.promo-epaper .promo-text { color: var(--pf-muted); }
+.promo-districts { background: var(--pf-surface); color: var(--pf-navy); border: 1px solid var(--pf-border); }
+.promo-districts .promo-text { color: var(--pf-muted); }
 
 /* ---------- Cards ---------- */
 .card {
@@ -390,7 +390,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 14px;
 }
 .footer-ethics a { color: var(--pf-gold); font-weight: 600; }
-.footer-staging { margin: 0; font-size: 12.5px; color: #7e8ea8; }
+.footer-note { margin: 0; font-size: 12.5px; color: #7e8ea8; }
 
 /* ---------- Mobile sticky bottom nav (small screens only) ---------- */
 .bottom-nav { display: none; }
@@ -418,10 +418,6 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .legal-page h1 { color: var(--pf-navy); font-size: 30px; margin-top: 0; }
 .legal-page h2 { color: var(--pf-navy); font-size: 21px; margin-top: 26px; }
 .legal-page p, .legal-page li { font-size: 16.5px; }
-.draft-banner {
-  background: #fff7e0; border: 1px solid var(--pf-gold); color: #6b5310;
-  border-radius: 10px; padding: 10px 14px; font-weight: 600;
-}
 
 /* ---------- Responsive: tablet ---------- */
 @media (max-width: 1024px) {
@@ -497,11 +493,13 @@ html[data-font="large"] .article-body { font-size: 19.5px; }
 .article-hero img { width: 100%; border-radius: 10px; }
 .audio-box { display: flex; align-items: center; gap: 12px; background: var(--pf-paper); border: 1px solid var(--pf-border); border-radius: 10px; padding: 10px 14px; margin: 16px 0; flex-wrap: wrap; }
 .audio-box audio { flex: 1; min-width: 220px; }
-.audio-label { font-weight: 700; color: var(--pf-navy); }
+.audio-label { font-weight: 700; color: var(--pf-navy); display: inline-flex; align-items: center; gap: 7px; }
+.search-box button svg { display: block; margin: 0 auto; }
 .font-controls { display: flex; gap: 8px; align-items: center; margin: 10px 0; font-size: 14px; flex-wrap: wrap; }
 .font-controls button, .page-btn { background: var(--pf-surface); border: 1px solid var(--pf-border); border-radius: 8px; padding: 6px 12px; cursor: pointer; font: inherit; font-size: 14px; }
 .article-body { overflow-wrap: break-word; }
 .article-body p { font-size: 17px; line-height: 1.75; margin: 0 0 16px; overflow-wrap: break-word; }
+.article-body h2 { color: var(--pf-navy); font-size: 20px; line-height: 1.4; margin: 26px 0 10px; }
 .article-body .credit-line { color: var(--pf-muted); font-size: 14.5px; border-top: 1px solid var(--pf-border); padding-top: 10px; }
 .post-card { border: 1px solid var(--pf-border); border-radius: 12px; overflow: hidden; margin: 18px 0; background: var(--pf-paper); }
 .post-card img, .post-card video { width: 100%; }

@@ -3,7 +3,6 @@
     <span class="topbar-date">{{date_line}}</span>
     <nav class="topbar-links" aria-label="{{s.top_links_label}}">
       <a class="topbar-item" href="{{my_href}}">{{s.choose_district}}</a>
-      <span class="topbar-item">{{s.epaper}}</span>
       <a class="topbar-item lang-switch" href="{{switch_href}}" hreflang="{{other_lang}}" data-set-lang="{{other_lang}}">{{s.other_lang_name}}</a>
       <a class="topbar-item topbar-app" href="{{app_download_url}}">{{s.app_download}}</a>
     </nav>
@@ -22,7 +21,7 @@
       <form class="search-box" action="{{search_action}}" method="get" role="search">
         <label class="sr-only" for="pf-search">{{s.search_label}}</label>
         <input id="pf-search" type="search" name="q" placeholder="{{s.search_placeholder}}" autocomplete="off">
-        <button type="submit" aria-label="{{s.search_btn}}">⌕</button>
+        <button type="submit" aria-label="{{s.search_btn}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></button>
       </form>
       <a class="live-btn" href="{{live_href}}"><span class="live-dot" aria-hidden="true"></span>{{s.live_read}}</a>
       <a class="listen-btn" href="{{my_href}}">{{s.my_title}}</a>

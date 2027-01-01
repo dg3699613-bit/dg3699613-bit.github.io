@@ -16,7 +16,7 @@ PrimeFeed आपकी व्यक्तिगत पढ़ाई के लि
 
 ## विज्ञापन
 
-ऐप Google AdMob के विज्ञापन दिखाता है। विज्ञापनों की सामग्री विज्ञापनदाताओं की ज़िम्मेदारी है; किसी विज्ञापन पर क्लिक करके आप तीसरी-पक्ष वेबसाइट/ऐप पर जा सकते हैं, जहाँ उनकी अपनी शर्तें और नीतियाँ लागू होती हैं।
+ऐप Google AdMob के विज्ञापन दिखाता है और वेबसाइट (primefeedindia.com) Google AdSense के विज्ञापन दिखाती है। विज्ञापनों की सामग्री विज्ञापनदाताओं की ज़िम्मेदारी है; किसी विज्ञापन पर क्लिक करके आप तीसरी-पक्ष वेबसाइट/ऐप पर जा सकते हैं, जहाँ उनकी अपनी शर्तें और नीतियाँ लागू होती हैं।
 
 ## सूचनाएँ
 
@@ -60,7 +60,7 @@ Comments must be lawful and respectful. Comments that are abusive, unlawful, mis
 
 ## Advertising
 
-The app shows ads through Google AdMob. Ad content is the advertisers' responsibility; tapping an ad may take you to a third-party website/app, where their own terms and policies apply.
+The app shows ads through Google AdMob and the website (primefeedindia.com) shows ads through Google AdSense. Ad content is the advertisers' responsibility; tapping an ad may take you to a third-party website/app, where their own terms and policies apply.
 
 ## Notifications
 

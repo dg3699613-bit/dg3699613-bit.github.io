@@ -78,6 +78,7 @@ header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;box-sh
 #view h1{font-size:25px;line-height:1.3;margin:10px 0 6px}
 #view .body{font-size:16.5px;line-height:1.75;margin-top:12px}
 #view .body p{margin-bottom:14px}
+#view .body h2{color:var(--navy,#0D1B33);font-size:19px;line-height:1.4;margin:24px 0 10px}
 #view .credit{color:var(--mut);font-size:13px}
 .rel-head{font-size:19px;font-weight:800;margin:26px 0 12px;padding-top:18px;border-top:2px solid var(--line)}
 .op-box{margin:26px 0 6px;padding:18px;border:2px solid var(--gold);border-radius:14px;background:#fffdf4}
@@ -122,7 +123,7 @@ footer a{color:var(--gold);text-decoration:none;font-weight:700}
       <select id="stateSel"><option value="">सभी राज्य</option></select>
       <select id="district" disabled><option value="">पहले राज्य चुनें</option></select>
     </div>
-    <div id="appBanner"><div class="ab-tx"><b id="appBanT">PrimeFeed ऐप डाउनलोड करें</b><small id="appBanS">अपने ज़िले की खबर, ऑडियो के साथ — सीधे फोन पर</small></div><a class="dl app-dl" href="https://github.com/dg3699613-bit/primefeed/releases/latest/download/PrimeFeed.apk" id="appBanBtn">डाउनलोड</a><button class="x" id="appBanX" aria-label="close">✕</button></div>
+    <div id="appBanner"><div class="ab-tx"><b id="appBanT">PrimeFeed ऐप डाउनलोड करें</b><small id="appBanS">अपने ज़िले की खबर, ऑडियो के साथ — सीधे फोन पर</small></div><a class="dl app-dl" href="https://github.com/dg3699613-bit/primefeed/releases/latest/download/PrimeFeed.apk" id="appBanBtn">डाउनलोड</a><button class="x" id="appBanX" aria-label="close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg></button></div>
     <div class="chips" id="chips"></div>
     <div class="updated" id="updated"></div>
     <div id="hero"></div>
@@ -169,8 +170,8 @@ function lsSet(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}c
 var S={lang:"hi",cat:"",state:lsGet("pf_live_state"),district:lsGet("pf_live_district"),q:"",shown:PAGE,arts:[],updatedAt:null,openId:null};
 if(!GEO[S.state]){S.state="";S.district=""}else if(S.district&&!GEO[S.state].some(function(d){return d[0]===S.district}))S.district="";
 var T={
- hi:{search:"खबर खोजें…",allDist:"सभी ज़िले",allState:"सभी राज्य",pickState:"पहले राज्य चुनें",allCat:"सभी",loading:"खबरें लोड हो रही हैं…",none:"कोई खबर नहीं मिली।",err:"खबरें लोड नहीं हो पाईं — थोड़ी देर में फिर कोशिश करें।",more:"और खबरें",back:"← वापस",listen:"🔊 खबर सुनें",top:"सबसे बड़ी खबर",updated:"आखिरी अपडेट: ",tag:"आपकी दुनिया, आपके हाथ में।",foot:"सत्यापित हिंदी और अंग्रेज़ी खबरें",app:"ऐप डाउनलोड करें",openOrig:"असली पोस्ट देखें →",related:"संबंधित खबरें",opHead:"अपनी राय दें",opPriv:"🔒 आपकी राय गोपनीय रहेगी।",opPh:"इस खबर पर अपनी राय लिखें…",opName:"आपका नाम (वैकल्पिक)",opContact:"मोबाइल / ईमेल (वैकल्पिक)",opSend:"राय भेजें",opThanks:"धन्यवाद! आपकी राय मिल गई।",opErr:"राय नहीं भेज पाई — थोड़ी देर में फिर कोशिश करें।",appBanT:"PrimeFeed ऐप डाउनलोड करें",appBanS:"अपने ज़िले की खबर, ऑडियो के साथ — सीधे फोन पर",dl:"डाउनलोड",min:"मिनट पहले",hr:"घंटे पहले",day:"दिन पहले",now:"अभी-अभी"},
- en:{search:"Search news…",allDist:"All districts",allState:"All states",pickState:"Select state first",allCat:"All",loading:"Loading news…",none:"No news found.",err:"Could not load news — please try again shortly.",more:"More news",back:"← Back",listen:"🔊 Listen to this story",top:"TOP STORY",updated:"Last updated: ",tag:"Your World, in Your Hands.",foot:"Verified Hindi & English news",app:"Download the app",openOrig:"View original post →",related:"Related News",opHead:"Share your opinion",opPriv:"🔒 Your opinion stays private.",opPh:"Write your opinion on this news…",opName:"Your name (optional)",opContact:"Mobile / email (optional)",opSend:"Send opinion",opThanks:"Thank you! Opinion received.",opErr:"Could not send — please try again shortly.",appBanT:"Download the PrimeFeed App",appBanS:"Your district news with audio, right on your phone",dl:"Download",min:"min ago",hr:"hr ago",day:"d ago",now:"just now"}
+ hi:{search:"खबर खोजें…",allDist:"सभी ज़िले",allState:"सभी राज्य",pickState:"पहले राज्य चुनें",allCat:"सभी",loading:"खबरें लोड हो रही हैं…",none:"कोई खबर नहीं मिली।",err:"खबरें लोड नहीं हो पाईं — थोड़ी देर में फिर कोशिश करें।",more:"और खबरें",back:"← वापस",listen:"खबर सुनें",top:"सबसे बड़ी खबर",updated:"आखिरी अपडेट: ",tag:"आपकी दुनिया, आपके हाथ में।",foot:"सत्यापित हिंदी और अंग्रेज़ी खबरें",app:"ऐप डाउनलोड करें",openOrig:"असली पोस्ट देखें →",related:"संबंधित खबरें",opHead:"अपनी राय दें",opPriv:"🔒 आपकी राय गोपनीय रहेगी।",opPh:"इस खबर पर अपनी राय लिखें…",opName:"आपका नाम (वैकल्पिक)",opContact:"मोबाइल / ईमेल (वैकल्पिक)",opSend:"राय भेजें",opThanks:"धन्यवाद! आपकी राय मिल गई।",opErr:"राय नहीं भेज पाई — थोड़ी देर में फिर कोशिश करें।",appBanT:"PrimeFeed ऐप डाउनलोड करें",appBanS:"अपने ज़िले की खबर, ऑडियो के साथ — सीधे फोन पर",dl:"डाउनलोड",min:"मिनट पहले",hr:"घंटे पहले",day:"दिन पहले",now:"अभी-अभी"},
+ en:{search:"Search news…",allDist:"All districts",allState:"All states",pickState:"Select state first",allCat:"All",loading:"Loading news…",none:"No news found.",err:"Could not load news — please try again shortly.",more:"More news",back:"← Back",listen:"Listen to this story",top:"TOP STORY",updated:"Last updated: ",tag:"Your World, in Your Hands.",foot:"Verified Hindi & English news",app:"Download the app",openOrig:"View original post →",related:"Related News",opHead:"Share your opinion",opPriv:"🔒 Your opinion stays private.",opPh:"Write your opinion on this news…",opName:"Your name (optional)",opContact:"Mobile / email (optional)",opSend:"Send opinion",opThanks:"Thank you! Opinion received.",opErr:"Could not send — please try again shortly.",appBanT:"Download the PrimeFeed App",appBanS:"Your district news with audio, right on your phone",dl:"Download",min:"min ago",hr:"hr ago",day:"d ago",now:"just now"}
 };
 function t(){return T[S.lang]}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -251,7 +252,10 @@ function paraHTML(p){
   return h;
  }
  if(p.indexOf("फ़ोटो साभार:")===0||p.indexOf("Photo:")===0)return '<p class="credit">'+esc(p)+'</p>';
- return "<p>"+esc(p)+"</p>";
+ var plain=p.trim().replace(/^\*\*([\s\S]+)\*\*$/,"$1").trim();
+ if(plain&&plain.length<=110&&plain.indexOf("\n")<0&&plain.split(/\s+/).length<=16&&".।!?…:;,".indexOf(plain.slice(-1))<0)
+  return "<h2>"+esc(plain)+"</h2>";
+ return "<p>"+esc(p).replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")+"</p>";
 }
 var AB={el:null,src:""};
 function abFmt(sec){if(!isFinite(sec)||sec<0)sec=0;var m=Math.floor(sec/60),x=Math.floor(sec%60);return m+":"+(x<10?"0":"")+x}
@@ -262,7 +266,7 @@ function abPaint(){var b=document.getElementById("abPlay");if(b)b.textContent=(A
 function setupAudio(a){
  var src=(S.lang==="hi"?(a.audioHi||a.audioEn):(a.audioEn||a.audioHi))||"";
  var bar=document.getElementById("audioBar");
- document.getElementById("abLabel").textContent=t().listen.replace("🔊 ","");
+ document.getElementById("abLabel").textContent=t().listen;
  if(!src){bar.style.display="none";document.body.classList.remove("has-audio");if(AB.el){AB.el.pause();AB.src=""}return}
  bar.style.display="block";document.body.classList.add("has-audio");
  if(!AB.el){AB.el=new Audio();AB.el.preload="metadata";
