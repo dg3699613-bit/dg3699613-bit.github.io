@@ -9,7 +9,7 @@
 - Coverage: local news from every district and city across India, and news from the whole world, plus state, national, business, cricket and sports, entertainment, technology, education, health and other categories (19 categories).
 - Every story is published with a photo and Hindi and English audio narration.
 - Verification: "Our digital desk verifies every news story against reliable sources before publication." / "हमारी डिजिटल डेस्क प्रत्येक खबर को प्रकाशित करने से पहले विश्वसनीय स्रोतों से सत्यापित करती है।"
-- Founder: Deepak (Founder & CEO, The Grow Media | PrimeFeed).
+- PrimeFeed is run by The Grow Media.
 - Contact: primefeedindia@gmail.com
 - Website: https://primefeedindia.com
 - Live news app on the web: https://primefeedindia.com/live/
@@ -26,7 +26,7 @@
 - [Hindi home](https://primefeedindia.com/hi/): Hindi news home page
 - [English home](https://primefeedindia.com/en/): English news home page
 - [Live news](https://primefeedindia.com/live/): live news reader with audio
-- [About PrimeFeed](https://primefeedindia.com/en/about/): about the platform and founder
+- [About PrimeFeed](https://primefeedindia.com/en/about/): about the platform
 - [Contact](https://primefeedindia.com/en/contact/): contact PrimeFeed
 - [Editorial policy](https://primefeedindia.com/en/editorial-policy/): how news is verified and published
 - [Privacy policy](https://primefeedindia.com/en/privacy/): privacy policy
