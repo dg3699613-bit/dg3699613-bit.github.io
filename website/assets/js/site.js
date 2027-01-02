@@ -51,6 +51,16 @@
   }
   function prefs() { return read("pf_prefs", {}); }
 
+  /* --- language choice yaad rakho: /hi/ ya /en/ khule to wahi bhasha
+     save ho jati hai; root page agli baar wahi kholta hai --- */
+  (function () {
+    var m = location.pathname.match(/^\/(hi|en)(\/|$)/);
+    if (m) {
+      try { localStorage.setItem("pf_lang", m[1]); } catch (e) {}
+      var pr = prefs(); pr.lang = m[1]; write("pf_prefs", pr);
+    }
+  })();
+
   /* --- saved / bookmarks --- */
   function refreshSaveButtons() {
     var saved = read("pf_saved", []);
