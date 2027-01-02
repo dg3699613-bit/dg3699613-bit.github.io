@@ -28,6 +28,7 @@ Usage: python3 build_site.py [--live] [--snapshot feed_snapshot.json]
 """
 
 import argparse
+import base64
 import hashlib
 import html
 import json
@@ -111,8 +112,9 @@ def build_head_extra(config, lang, title, description, path, image="",
     lines = [
         '<link rel="manifest" href="/manifest.webmanifest">',
         '<meta name="theme-color" content="%s">' % esc(theme),
-        '<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">',
-        '<link rel="icon" type="image/png" href="/assets/icons/app-icon.png">',
+        '<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">',
+        '<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/app-icon.png">',
+        '<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico">',
         '<meta name="robots" content="max-image-preview:large">',
         '<meta name="google-site-verification" content="34UCjfSbqW16XT3lQgUX1UeXwcWVRWgmNdvXJhydRGs">',
         '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8998980578380081" crossorigin="anonymous"></script>',
@@ -1323,6 +1325,16 @@ def build_root_files(config, feed, articles, states_sorted, records,
     # (Deepak order 2027-01-01: search me website dikhe). Key file
     # root par rehti hai; ping build ke baad alag se hota hai.
     atomic_write_text(out_dir / ("%s.txt" % INDEXNOW_KEY), INDEXNOW_KEY + "\n")
+
+    # favicon.ico — root par logo, taaki Google search result me
+    # PrimeFeed ka logo dikhe, generic globe nahi (Deepak order
+    # 2027-01-02). Multi-size ICO (16/32/48) app-icon se bana,
+    # base64 text file me rakha hai kyunki snapshot push UTF-8 only hai.
+    _fav = HERE / "favicon.ico.b64"
+    if _fav.exists():
+        atomic_write_bytes(
+            out_dir / "favicon.ico",
+            base64.b64decode(_fav.read_text(encoding="utf-8")))
 
     # ads.txt — AdSense authorised-sellers line for the PrimeFeed
     # publisher account (added 26 Nov 2026 for the website review).
