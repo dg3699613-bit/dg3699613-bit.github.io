@@ -23,10 +23,12 @@
 (function(){try{
 var saved=localStorage.getItem("pf_lang");
 var lang=(saved==="hi"||saved==="en")?saved:null;
-if(!lang){var langs=navigator.languages||[navigator.language||""];lang="en";
+if(!lang){var tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";}catch(e2){}
+if(tz==="Asia/Kolkata"||tz==="Asia/Calcutta"){lang="hi";}
+else{var langs=navigator.languages||[navigator.language||""];lang="en";
 for(var i=0;i<langs.length;i++){var l=(langs[i]||"").toLowerCase();
 if(l.indexOf("hi")===0){lang="hi";break;}
-if(l.indexOf("en")===0){lang="en";break;}}}
+if(l.indexOf("en")===0){lang="en";break;}}}}
 location.replace("/"+lang+"/");
 }catch(e){location.replace("/hi/");}})();
 </script>
