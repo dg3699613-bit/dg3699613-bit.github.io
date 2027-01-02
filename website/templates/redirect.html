@@ -9,17 +9,24 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="PrimeFeed — हिंदी समाचार, ज़िला खबरें, ताज़ा न्यूज़">
 <meta property="og:url" content="https://primefeedindia.com/">
-<meta http-equiv="refresh" content="0; url=/hi/">
 <link rel="canonical" href="https://primefeedindia.com/hi/">
 <link rel="alternate" hreflang="hi" href="https://primefeedindia.com/hi/">
 <link rel="alternate" hreflang="en" href="https://primefeedindia.com/en/">
-<link rel="alternate" hreflang="x-default" href="https://primefeedindia.com/hi/">
+<link rel="alternate" hreflang="x-default" href="https://primefeedindia.com/en/">
 <link rel="stylesheet" href="/assets/css/site.css">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0d1b33">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8998980578380081" crossorigin="anonymous"></script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-WQEBK7GY8X"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-WQEBK7GY8X");</script>
+<script>
+(function(){try{
+var saved=localStorage.getItem("pf_lang");
+var lang=(saved==="hi"||saved==="en")?saved:null;
+if(!lang){var langs=navigator.languages||[navigator.language||""];lang="en";
+for(var i=0;i<langs.length;i++){var l=(langs[i]||"").toLowerCase();
+if(l.indexOf("hi")===0){lang="hi";break;}
+if(l.indexOf("en")===0){lang="en";break;}}}
+location.replace("/"+lang+"/");
+}catch(e){location.replace("/hi/");}})();
+</script>
 </head>
 <body>
 <main class="container">
