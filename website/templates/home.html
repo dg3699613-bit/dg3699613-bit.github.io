@@ -8,7 +8,7 @@
 <link rel="canonical" href="{{canonical_url}}">
 <link rel="alternate" hreflang="hi" href="{{alt_hi_url}}">
 <link rel="alternate" hreflang="en" href="{{alt_en_url}}">
-<link rel="alternate" hreflang="x-default" href="{{alt_hi_url}}">
+<link rel="alternate" hreflang="x-default" href="{{alt_en_url}}">
 <link rel="stylesheet" href="/assets/css/site.css">
 {{{head_extra}}}
 </head>
@@ -28,9 +28,8 @@
 <main class="container">
 
   <section class="hero-wrap" aria-label="{{s.hero_chip}}">
-    <div class="hero-col">
     {{#hero}}
-    <article class="hero-card" style="--cat:{{category_color}}">
+    <article class="hero-card">
       <div class="hero-media">
         {{#has_image}}<img src="{{image}}" alt="{{title}}" fetchpriority="high" onerror="this.classList.add('img-failed')">{{/has_image}}
         <span class="chip chip-hero"><span class="ticker-dot" aria-hidden="true"></span>{{s.hero_chip}}</span>
@@ -43,20 +42,12 @@
       </div>
     </article>
     {{/hero}}
-    <div class="hero-side-grid">
-      {{#side_stories}}{{> card_small}}
-      {{/side_stories}}
-    </div>
-    </div>
     <div class="latest-panel">
       <h2 class="rail-title">{{s.latest}}</h2>
       <ul class="latest-list">
-        {{#latest}}<li class="latest-item" style="--cat:{{category_color}}">
-          {{#has_image}}<a class="latest-thumb" href="{{href}}" tabindex="-1" aria-hidden="true"><img src="{{image}}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('latest-thumb-ph');this.remove()"></a>{{/has_image}}{{^has_image}}<span class="latest-thumb latest-thumb-ph" aria-hidden="true">P</span>{{/has_image}}
-          <span class="latest-tx">
-            <a href="{{href}}">{{title}}</a>
-            <span class="latest-meta"><span class="latest-cat">{{category_label}}</span> · {{time_rel}}</span>
-          </span>
+        {{#latest}}<li class="latest-item">
+          <a href="{{href}}">{{title}}</a>
+          <span class="latest-meta">{{category_label}} · {{time_rel}}</span>
         </li>
         {{/latest}}
       </ul>
@@ -70,14 +61,14 @@
         <span class="promo-title">{{s.app_band_title}}</span>
         <span class="promo-text">{{s.promo_app_text}}</span>
       </a>
-      <a class="promo-card promo-districts" href="{{districts_href}}">
-        <span class="promo-title">{{s.districts_title}}</span>
-        <span class="promo-text">{{s.browse_all_districts}}</span>
-      </a>
+      <div class="promo-card promo-epaper">
+        <span class="promo-title">{{s.epaper}}</span>
+        <span class="promo-text">{{s.promo_epaper_text}}</span>
+      </div>
     </aside>
   </section>
 
-  {{#sections}}{{^is_states_block}}<section class="section-block" style="--cat:{{color}}" id="cat-{{id}}" aria-label="{{label}}">
+  {{#sections}}{{^is_states_block}}<section class="section-block" id="cat-{{id}}" aria-label="{{label}}">
     <div class="section-head">
       <h2><a href="{{href}}">{{label}}</a></h2>
       <span class="section-rule" aria-hidden="true"></span>
